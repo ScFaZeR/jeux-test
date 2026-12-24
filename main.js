@@ -698,10 +698,25 @@
       }
     }
 
+    // 8. Atlas 2x2 (Herbe dessus | Herbe côté / Terre) pour rendu 1 draw call sur InstancedMesh
+    const gAtlas = makeCanvas(256);
+    gAtlas.ctx.drawImage(gTop.c, 0, 0);
+    gAtlas.ctx.drawImage(gSide.c, 128, 0);
+    gAtlas.ctx.drawImage(dirt.c, 0, 128);
+    gAtlas.ctx.drawImage(dirt.c, 128, 128);
+
+    const gAtlasBump = makeCanvas(256);
+    gAtlasBump.ctx.drawImage(gBump.c, 0, 0);
+    gAtlasBump.ctx.drawImage(dirtBump.c, 128, 0);
+    gAtlasBump.ctx.drawImage(dirtBump.c, 0, 128);
+    gAtlasBump.ctx.drawImage(dirtBump.c, 128, 128);
+
     return {
       grassTop: finishTex(gTop.c),
       grassBump: finishDataTex(gBump.c),
       grassSide: finishTex(gSide.c),
+      grassAtlas: finishTex(gAtlas.c),
+      grassAtlasBump: finishDataTex(gAtlasBump.c),
       dirt: finishTex(dirt.c),
       dirtBump: finishDataTex(dirtBump.c),
       stone: finishTex(stone.c),
@@ -1364,18 +1379,34 @@
   // ==================== INSTANCED MESHES DES BLOCS ====================
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 
-  // Bloc d'herbe : 6 faces (côtés herbe+terre, dessus herbe riche, dessous terre)
-  const grassSideMat = new THREE.MeshStandardMaterial({
-    map: textures.grassSide,
-    bumpMap: textures.dirtBump,
-    bumpScale: 0.04,
-    roughness: 0.88
-  });
-  const grassTopMat = new THREE.MeshStandardMaterial({
-    map: textures.grassTop,
-    bumpMap: textures.grassBump,
+  // Géométrie UV-mappée sur l'atlas 2x2 (1 seul matériau = 100% compatible InstancedMesh r128)
+  const grassBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+  grassBoxGeo.clearGroups();
+  {
+    const uv = grassBoxGeo.attributes.uv;
+    for (let vIdx = 0; vIdx < 24; vIdx++) {
+      const face = Math.floor(vIdx / 4); // 0:+X, 1:-X, 2:+Y(top), 3:-Y(bot), 4:+Z, 5:-Z
+      const u = uv.getX(vIdx);
+      const v = uv.getY(vIdx);
+      if (face === 2) {
+        // Top-left quadrant (grassTop)
+        uv.setXY(vIdx, 0.01 + u * 0.48, 0.51 + v * 0.48);
+      } else if (face === 3) {
+        // Bottom-left quadrant (dirt)
+        uv.setXY(vIdx, 0.01 + u * 0.48, 0.01 + v * 0.48);
+      } else {
+        // Top-right quadrant (grassSide)
+        uv.setXY(vIdx, 0.51 + u * 0.48, 0.51 + v * 0.48);
+      }
+    }
+    uv.needsUpdate = true;
+  }
+
+  const grassBlockMat = new THREE.MeshStandardMaterial({
+    map: textures.grassAtlas,
+    bumpMap: textures.grassAtlasBump,
     bumpScale: 0.05,
-    roughness: 0.86
+    roughness: 0.87
   });
   const dirtMat = new THREE.MeshStandardMaterial({
     map: textures.dirt,
@@ -1384,13 +1415,7 @@
     roughness: 0.92
   });
 
-  const grassBlockMaterials = [
-    grassSideMat, grassSideMat,
-    grassTopMat, dirtMat,
-    grassSideMat, grassSideMat
-  ];
-
-  const grassBlockInst = new THREE.InstancedMesh(boxGeo, grassBlockMaterials, topGrassCells.length);
+  const grassBlockInst = new THREE.InstancedMesh(grassBoxGeo, grassBlockMat, topGrassCells.length);
   grassBlockInst.receiveShadow = true;
   grassBlockInst.castShadow = true;
   grassBlockInst.frustumCulled = false;
@@ -1432,12 +1457,12 @@
       dummy.updateMatrix();
       grassBlockInst.setMatrixAt(cell.blockIdx, dummy.matrix);
 
-      dummy.position.set(cell.x, cell.y, cell.z);
+      dummy.position.set(cell.x, cell.topY, cell.z);
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
       mowedDirtBlockInst.setMatrixAt(cell.blockIdx, dummy.matrix);
     } else {
-      dummy.position.set(cell.x, cell.y, cell.z);
+      dummy.position.set(cell.x, cell.topY, cell.z);
       dummy.scale.set(1, 1, 1);
       dummy.rotation.set(0, 0, 0);
       dummy.updateMatrix();
