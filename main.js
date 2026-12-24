@@ -1,12 +1,35 @@
 (() => {
   'use strict';
 
+  // ==================== BIBLIOTHÈQUE DE LOGOS & ICÔNES SVG ====================
+  const ICONS = {
+    hands: `<svg viewBox="0 0 24 24" fill="none" stroke="#f2c49b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.5 16a2 2 0 0 1 2.8-2.8L8 15"/></svg>`,
+    shears: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3" stroke="#2ee58a"/><circle cx="18" cy="18" r="3" stroke="#2ee58a"/><path d="M8.1 15.8L19 4M15.9 15.8L5 4" stroke="#d8e2ec"/></svg>`,
+    scythe: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21L17 5" stroke="#c89460"/><path d="M17 5C12 3.5 6 5.5 3.5 10.5c3.5-1.6 7.5-1.4 10.5.5" stroke="#2ee58a" fill="rgba(46,229,138,0.2)"/></svg>`,
+    trimmer: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="5" stroke="#2ee58a"/><circle cx="15" cy="15" r="1.5" fill="#ffd15c"/><path d="M4 4l7.5 7.5M15 8v2M15 20v2M8 15h2M20 15h2" stroke="#ffd15c"/></svg>`,
+    tractor: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V9h7l2 3h5a2 2 0 0 1 2 2v2H4z" fill="rgba(46,229,138,0.22)" stroke="#2ee58a"/><path d="M7 9V5h4v4" stroke="#ffd15c"/><circle cx="7.5" cy="17.5" r="3.2" fill="#18222e" stroke="#d8e2ec"/><circle cx="17.5" cy="18" r="2.4" fill="#18222e" stroke="#d8e2ec"/></svg>`,
+    harvester: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="12" width="20" height="4" rx="1.5" fill="rgba(255,209,92,0.25)" stroke="#ffd15c"/><path d="M6 12l2-5h8l2 5" stroke="#2ee58a" fill="rgba(46,229,138,0.2)"/><circle cx="8" cy="18.5" r="2.2" stroke="#d8e2ec"/><circle cx="16" cy="18.5" r="2.2" stroke="#d8e2ec"/></svg>`,
+    blades: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 20,9 12,21 4,9" fill="rgba(76,201,240,0.22)" stroke="#4cc9f0"/><path d="M4 9h16M12 3v18" stroke="#8be4ff"/></svg>`,
+    boots: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h9M2 16h13M6 8h11" stroke="#4cc9f0"/><path d="M15 6l4 6-4 6" stroke="#2ee58a"/></svg>`,
+    grass: `<svg viewBox="0 0 24 24" fill="none" stroke="#2ee58a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6M12 20c-3-4-6-6-8-6M12 20c3-4 6-7 8-7"/></svg>`,
+    wheat: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffd15c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V5"/><path d="M12 9c-2.5 0-4-1.5-4-3.5C10 5.5 12 7 12 9zM12 9c2.5 0 4-1.5 4-3.5C14 5.5 12 7 12 9zM12 14c-2.5 0-4-1.5-4-3.5C10 10.5 12 12 12 14zM12 14c2.5 0 4-1.5 4-3.5C14 10.5 12 12 12 14z"/></svg>`,
+    soundOn: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`,
+    soundOff: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+    radar: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#ffd15c" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l5-5"/></svg>`,
+    tent: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L12 5l9 14H3z" fill="rgba(46,229,138,0.22)" stroke="#2ee58a"/><path d="M12 5v14M9.5 19L12 13l2.5 6" stroke="#ffd15c"/></svg>`,
+    sun: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#ffd15c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="rgba(255,209,92,0.3)"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>`,
+    moon: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#9ec5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="rgba(158,197,255,0.25)"/></svg>`,
+    gamepad: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#4cc9f0" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/></svg>`,
+    lock: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#ffd15c" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+    check: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#2ee58a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    wind: `<svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#4cc9f0" stroke-width="2" stroke-linecap="round"><path d="M4 12h11a3 3 0 1 0-3-3M2 16h15a3 3 0 1 1-3 3M6 8h6"/></svg>`
+  };
+
   // ==================== DONNÉES DU JEU ====================
   const TOOLS = [
     {
       id: 'hands',
       name: 'Mains Nues',
-      icon: '🧤',
       price: 0,
       radius: 1.9,
       cooldown: 0.28,
@@ -20,7 +43,6 @@
     {
       id: 'shears',
       name: 'Cisailles Pro',
-      icon: '✂️',
       price: 150,
       radius: 2.6,
       cooldown: 0.16,
@@ -34,7 +56,6 @@
     {
       id: 'scythe',
       name: 'Faux d’Émeraude',
-      icon: '🌙',
       price: 450,
       radius: 3.8,
       cooldown: 0.25,
@@ -48,7 +69,6 @@
     {
       id: 'trimmer',
       name: 'Débroussailleuse V8',
-      icon: '⚙️',
       price: 900,
       radius: 4.3,
       cooldown: 0.09,
@@ -62,7 +82,6 @@
     {
       id: 'tractor',
       name: 'Tracteur Tondeuse',
-      icon: '🚜',
       price: 1500,
       radius: 4.8,
       cooldown: 0.07,
@@ -76,7 +95,6 @@
     {
       id: 'harvester',
       name: 'Moissonneuse Céleste',
-      icon: '🛸',
       price: 3200,
       radius: 6.8,
       cooldown: 0.06,
@@ -86,6 +104,20 @@
       speedMult: 2.45,
       valueBonus: 1.35,
       desc: 'Machine ultime : tonte auto géante, grande vitesse et +35 % de gains.'
+    },
+    {
+      id: 'tent',
+      name: 'Petite Tente',
+      price: 350,
+      radius: 0,
+      cooldown: 0.25,
+      maxCut: 0,
+      autoMow: false,
+      holdCut: false,
+      isPlaceable: true,
+      speedMult: 1.0,
+      valueBonus: 1.0,
+      desc: 'Prenez-la en main, posez-la avec prévisualisation et dormez pour passer la nuit.'
     }
   ];
 
@@ -93,16 +125,14 @@
     {
       id: 'blades',
       name: 'Lames Affûtées',
-      icon: '💎',
       basePrice: 300,
       priceMult: 1.8,
       maxLevel: 3,
-      desc: '+40 % de dollars gagnés par touffe d’herbe coupée.'
+      desc: '+40 % de dollars gagnés par gerbe ou touffe récoltée.'
     },
     {
       id: 'boots',
       name: 'Bottes de Vent',
-      icon: '💨',
       basePrice: 250,
       priceMult: 1.75,
       maxLevel: 3,
@@ -110,15 +140,84 @@
     }
   ];
 
-  // ==================== AUDIO PROCÉDURAL (WEB AUDIO) ====================
+  // ==================== AUDIO PROCÉDURAL & MUSIQUE INSPIRÉE DE VIVALDI ====================
   class SoundEngine {
     constructor() {
       this.ctx = null;
       this.muted = false;
+      this.musicVolume = 0.65;
       this.engineGain = null;
       this.engineOsc = null;
       this.engineOsc2 = null;
       this.noiseBuffer = null;
+
+      // Bus musique
+      this.musicMaster = null;
+      this.musicFilter = null;
+      this.nextNoteTime = 0;
+      this.currentStep = 0;
+
+      // Partition 8 mesures (128 doubles-croches) en Ré Majeur, motif joyeux inspiré du Printemps de Vivaldi
+      this.stepDur = 60 / 116 / 4;
+      this.melodyMap = new Map([
+        // Mesure 1 (Ré Majeur)
+        [0, [66, 0.28]], [2, [69, 0.26]], [4, [69, 0.26]], [6, [69, 0.24]],
+        [8, [67, 0.16]], [9, [66, 0.16]], [10, [74, 0.55]],
+        // Mesure 2 (Ré -> La)
+        [16, [74, 0.16]], [17, [73, 0.16]], [18, [69, 0.26]], [20, [69, 0.26]],
+        [22, [69, 0.24]], [24, [67, 0.16]], [25, [66, 0.16]], [26, [74, 0.55]],
+        // Mesure 3 (Sol -> La)
+        [32, [74, 0.18]], [33, [73, 0.18]], [34, [71, 0.25]], [36, [69, 0.25]],
+        [38, [71, 0.25]], [40, [73, 0.25]], [42, [74, 0.25]], [44, [71, 0.25]], [46, [69, 0.32]],
+        // Mesure 4 (Ré -> La cadence)
+        [48, [66, 0.25]], [50, [69, 0.25]], [52, [74, 0.32]], [54, [69, 0.25]],
+        [56, [66, 0.26]], [58, [64, 0.26]], [60, [62, 0.48]],
+        // Mesure 5 (Sim -> Sol : cascade baroque)
+        [64, [71, 0.24]], [66, [74, 0.24]], [68, [78, 0.28]], [70, [74, 0.24]],
+        [72, [67, 0.24]], [74, [71, 0.24]], [76, [74, 0.28]], [78, [71, 0.24]],
+        // Mesure 6 (La -> Ré)
+        [80, [69, 0.24]], [82, [73, 0.24]], [84, [76, 0.28]], [86, [73, 0.24]],
+        [88, [66, 0.24]], [90, [69, 0.24]], [92, [74, 0.36]], [94, [69, 0.24]],
+        // Mesure 7 (Sol -> Mim -> La : envolée mélodique)
+        [96, [67, 0.24]], [98, [71, 0.24]], [100, [74, 0.24]], [102, [79, 0.32]],
+        [104, [78, 0.24]], [106, [76, 0.24]], [108, [74, 0.24]], [110, [73, 0.28]],
+        // Mesure 8 (Ré -> La7 -> retour thème)
+        [112, [74, 0.28]], [114, [69, 0.24]], [116, [66, 0.24]], [118, [62, 0.26]],
+        [120, [64, 0.24]], [122, [67, 0.24]], [124, [66, 0.24]], [126, [64, 0.26]]
+      ]);
+
+      this.chordMap = new Map([
+        [0, [50, [62, 66, 69]]],
+        [16, [50, [62, 66, 69]]],
+        [24, [45, [61, 64, 69]]],
+        [32, [43, [59, 62, 67]]],
+        [40, [45, [61, 64, 69]]],
+        [48, [50, [62, 66, 69]]],
+        [56, [45, [61, 64, 69]]],
+        [64, [47, [59, 62, 66]]],
+        [72, [43, [59, 62, 67]]],
+        [80, [45, [61, 64, 69]]],
+        [88, [50, [62, 66, 69]]],
+        [96, [43, [59, 62, 67]]],
+        [104, [45, [61, 64, 69]]],
+        [112, [50, [62, 66, 69]]],
+        [120, [45, [61, 64, 69]]]
+      ]);
+
+      this.bassMap = new Map([
+        [0, 50], [4, 57], [8, 50], [12, 57],
+        [16, 50], [20, 57], [24, 45], [28, 52],
+        [32, 43], [36, 50], [40, 45], [44, 52],
+        [48, 50], [52, 54], [56, 45], [60, 50],
+        [64, 47], [68, 54], [72, 43], [76, 50],
+        [80, 45], [84, 52], [88, 50], [92, 57],
+        [96, 43], [100, 50], [104, 45], [108, 52],
+        [112, 50], [116, 54], [120, 45], [124, 52]
+      ]);
+    }
+
+    midiToFreq(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
     }
 
     init() {
@@ -137,6 +236,40 @@
       for (let i = 0; i < data.length; i++) {
         data[i] = Math.random() * 2 - 1;
       }
+
+      // Chaîne musique chaleureuse (filtre passe-bas + écho léger + compresseur)
+      this.musicMaster = this.ctx.createGain();
+      this.musicMaster.gain.value = 0;
+
+      this.musicFilter = this.ctx.createBiquadFilter();
+      this.musicFilter.type = 'lowpass';
+      this.musicFilter.frequency.value = 3000;
+
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.ratio.value = 3;
+
+      const delay = this.ctx.createDelay(0.5);
+      delay.delayTime.value = 0.24;
+      const delayFb = this.ctx.createGain();
+      delayFb.gain.value = 0.22;
+      const delayFilter = this.ctx.createBiquadFilter();
+      delayFilter.type = 'lowpass';
+      delayFilter.frequency.value = 1500;
+      const delayWet = this.ctx.createGain();
+      delayWet.gain.value = 0.22;
+
+      this.musicFilter.connect(this.musicMaster);
+      this.musicFilter.connect(delay);
+      delay.connect(delayFilter);
+      delayFilter.connect(delayFb);
+      delayFb.connect(delay);
+      delayFilter.connect(delayWet);
+      delayWet.connect(this.musicMaster);
+
+      this.musicMaster.connect(comp);
+      comp.connect(this.ctx.destination);
+      this.nextNoteTime = this.ctx.currentTime + 0.08;
 
       // Oscillateurs moteur tracteur (silencieux par défaut)
       this.engineGain = this.ctx.createGain();
@@ -163,10 +296,106 @@
       this.engineOsc2.start();
     }
 
+    scheduleMusicStep(step, t) {
+      // 1. Mélodie pincée (marimba / célesta chaleureux)
+      const mel = this.melodyMap.get(step);
+      if (mel) {
+        const [midi, dur] = mel;
+        const freq = this.midiToFreq(midi);
+
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, t);
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, t); // Harmonique cristalline douce
+
+        const g2 = this.ctx.createGain();
+        g2.gain.value = 0.25;
+
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.11, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur + 0.14);
+
+        osc1.connect(g);
+        osc2.connect(g2);
+        g2.connect(g);
+        g.connect(this.musicFilter);
+
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + dur + 0.16);
+        osc2.stop(t + dur + 0.16);
+      }
+
+      // 2. Nappe d'accords douce (cordes célestes)
+      const ch = this.chordMap.get(step);
+      if (ch) {
+        const [, notes] = ch;
+        notes.forEach((m) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(this.midiToFreq(m), t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.022, t + 0.14);
+          g.gain.exponentialRampToValueAtTime(0.0006, t + this.stepDur * 7.8);
+          osc.connect(g);
+          g.connect(this.musicFilter);
+          osc.start(t);
+          osc.stop(t + this.stepDur * 8.0);
+        });
+      }
+
+      // 3. Basse pizzicato rebondissante
+      const bass = this.bassMap.get(step);
+      if (bass) {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(this.midiToFreq(bass), t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.10, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        osc.connect(g);
+        g.connect(this.musicFilter);
+        osc.start(t);
+        osc.stop(t + 0.30);
+      }
+    }
+
+    updateMusic(dayFactor, duckFactor) {
+      if (!this.ctx || !this.musicMaster) return;
+      const now = this.ctx.currentTime;
+      const targetVol = this.muted ? 0 : this.musicVolume * 0.65 * duckFactor;
+      this.musicMaster.gain.setTargetAtTime(targetVol, now, 0.12);
+
+      // Adoucit légèrement les aigus la nuit pour une ambiance nocturne apaisante
+      const targetCutoff = 1950 + dayFactor * 1250;
+      this.musicFilter.frequency.setTargetAtTime(targetCutoff, now, 0.2);
+
+      if (this.muted || this.musicVolume <= 0.01) {
+        this.nextNoteTime = now + 0.05;
+        return;
+      }
+
+      if (this.nextNoteTime < now - 0.3) {
+        this.nextNoteTime = now + 0.04;
+      }
+      while (this.nextNoteTime < now + 0.14) {
+        this.scheduleMusicStep(this.currentStep, this.nextNoteTime);
+        this.nextNoteTime += this.stepDur;
+        this.currentStep = (this.currentStep + 1) % 128;
+      }
+    }
+
     setMuted(muted) {
       this.muted = muted;
-      if (this.engineGain && this.ctx) {
-        this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+      if (this.ctx) {
+        if (this.engineGain) this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+        if (this.musicMaster) this.musicMaster.gain.setTargetAtTime(0, this.ctx.currentTime, 0.08);
       }
     }
 
@@ -274,6 +503,41 @@
       g.connect(this.ctx.destination);
       osc.start(now);
       osc.stop(now + 0.13);
+    }
+
+    playPlace() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(85, now + 0.14);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    playSleep() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const notes = [392.0, 493.88, 587.33];
+      notes.forEach((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        const t = now + idx * 0.14;
+        osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.09, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.56);
+      });
     }
   }
 
@@ -524,6 +788,89 @@
     return geo;
   }
 
+  // ==================== GÉOMÉTRIE ÉPIS DE BLÉ 3D (ÎLE N°2) ====================
+  function createWheatStalkGeometry() {
+    const positions = [];
+    const normals = [];
+    const colors = [];
+
+    const pushTri = (p1, p2, p3, c1, c2, c3, n) => {
+      positions.push(...p1, ...p2, ...p3);
+      colors.push(...c1, ...c2, ...c3);
+      normals.push(...n, ...n, ...n);
+    };
+
+    const addStalk = (ox, oz, angleY, height, lean) => {
+      const cosA = Math.cos(angleY);
+      const sinA = Math.sin(angleY);
+      const rot = (lx, ly, lz) => [
+        ox + lx * cosA - lz * sinA,
+        ly,
+        oz + lx * sinA + lz * cosA
+      ];
+
+      const colRoot = [0.54, 0.45, 0.15];
+      const colStem = [0.88, 0.72, 0.23];
+      const colEar = [1.0, 0.87, 0.34];
+      const colTip = [1.0, 0.94, 0.56];
+
+      const earStart = height * 0.66;
+      const n = [-sinA * 0.35, 0.9, cosA * 0.35];
+
+      // Tige croisée (2 rubans fins)
+      const wStem = 0.028;
+      const s0L = rot(-wStem, 0, 0);
+      const s0R = rot(wStem, 0, 0);
+      const s1L = rot(-wStem * 0.8, earStart, lean * 0.5);
+      const s1R = rot(wStem * 0.8, earStart, lean * 0.5);
+      pushTri(s0L, s0R, s1R, colRoot, colRoot, colStem, n);
+      pushTri(s0L, s1R, s1L, colRoot, colStem, colStem, n);
+
+      const s0F = rot(0, 0, -wStem);
+      const s0B = rot(0, 0, wStem);
+      const s1F = rot(0, earStart, lean * 0.5 - wStem * 0.8);
+      const s1B = rot(0, earStart, lean * 0.5 + wStem * 0.8);
+      pushTri(s0F, s0B, s1B, colRoot, colRoot, colStem, n);
+      pushTri(s0F, s1B, s1F, colRoot, colStem, colStem, n);
+
+      // Épi de blé doré bombé en haut de la tige
+      const wEar = 0.072;
+      const midY = (earStart + height) * 0.52;
+      const midZ = lean * 0.78;
+      const topZ = lean;
+
+      const eBaseL = rot(-wEar * 0.55, earStart, lean * 0.5);
+      const eBaseR = rot(wEar * 0.55, earStart, lean * 0.5);
+      const eMidL = rot(-wEar, midY, midZ);
+      const eMidR = rot(wEar, midY, midZ);
+      const eTop = rot(0, height, topZ);
+
+      pushTri(eBaseL, eBaseR, eMidR, colStem, colStem, colEar, n);
+      pushTri(eBaseL, eMidR, eMidL, colStem, colEar, colEar, n);
+      pushTri(eMidL, eMidR, eTop, colEar, colEar, colTip, n);
+
+      // Plan perpendiculaire pour volume 3D de l'épi
+      const eBaseF = rot(0, earStart, lean * 0.5 - wEar * 0.55);
+      const eBaseB = rot(0, earStart, lean * 0.5 + wEar * 0.55);
+      const eMidF = rot(0, midY, midZ - wEar);
+      const eMidB = rot(0, midY, midZ + wEar);
+      pushTri(eBaseF, eBaseB, eMidB, colStem, colStem, colEar, n);
+      pushTri(eBaseF, eMidB, eMidF, colStem, colEar, colEar, n);
+      pushTri(eMidF, eMidB, eTop, colEar, colEar, colTip, n);
+    };
+
+    addStalk(-0.10, -0.06, 0.2, 1.14, 0.14);
+    addStalk(0.11, -0.04, 1.7, 1.05, 0.12);
+    addStalk(-0.04, 0.11, 3.4, 1.18, 0.15);
+    addStalk(0.08, 0.09, 4.9, 0.98, 0.11);
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    return geo;
+  }
+
   // ==================== ÉTAT DU JEU & RÉFÉRENCES DOM ====================
   const dom = {
     canvas: document.getElementById('game-canvas'),
@@ -534,6 +881,8 @@
     activeToolIcon: document.getElementById('active-tool-icon'),
     activeToolName: document.getElementById('active-tool-name'),
     fpsBadge: document.getElementById('fps-badge'),
+    timeBadge: document.getElementById('time-badge'),
+    gamepadBadge: document.getElementById('gamepad-badge'),
     btnMute: document.getElementById('btn-mute'),
     btnRadar: document.getElementById('btn-radar'),
     btnOpenShop: document.getElementById('btn-open-shop'),
@@ -544,7 +893,10 @@
     minimapCanvas: document.getElementById('minimap-canvas'),
     minimapHeading: document.getElementById('minimap-heading'),
     crosshairRing: document.getElementById('crosshair-ring'),
+    interactPrompt: document.getElementById('interact-prompt'),
     toastBanner: document.getElementById('toast-banner'),
+    sleepOverlay: document.getElementById('sleep-overlay'),
+    sleepText: document.getElementById('sleep-text'),
     hotbar: document.getElementById('hotbar'),
     startMenu: document.getElementById('start-menu'),
     btnStartGame: document.getElementById('btn-start-game'),
@@ -554,6 +906,12 @@
     shopUpgradesList: document.getElementById('shop-upgrades-list'),
     btnCloseShop: document.getElementById('btn-close-shop'),
     pauseModal: document.getElementById('pause-modal'),
+    mouseSensSlider: document.getElementById('mouse-sens-slider'),
+    mouseSensValue: document.getElementById('mouse-sens-value'),
+    padSensSlider: document.getElementById('pad-sens-slider'),
+    padSensValue: document.getElementById('pad-sens-value'),
+    musicVolSlider: document.getElementById('music-vol-slider'),
+    musicVolValue: document.getElementById('music-vol-value'),
     btnResume: document.getElementById('btn-resume'),
     btnPauseShop: document.getElementById('btn-pause-shop'),
     btnRestart: document.getElementById('btn-restart'),
@@ -579,14 +937,61 @@
     totalCutAllTime: 0,
     ownedTools: new Set(['hands']),
     activeToolIndex: 0,
+    lastHarvestToolIndex: 0,
     upgradeLevels: { blades: 0, boots: 0 },
     island1Completed: false,
     island2Completed: false,
     activeIslandView: 1,
     bridgeAnimProgress: 0,
     elapsedSeconds: 0,
-    radarTimer: 0
+    radarTimer: 0,
+    dayTime: 0.31, // Démarre au matin (0.25 lever, 0.5 midi, 0.75 coucher, 0.0 minuit)
+    sleeping: false,
+    mouseSensitivity: 1.0,
+    padSensitivity: 1.2,
+    gamepadMode: false
   };
+
+  try {
+    const savedMouse = parseFloat(localStorage.getItem('skymeadow_mouse_sens'));
+    if (!Number.isNaN(savedMouse) && savedMouse >= 0.2 && savedMouse <= 3.0) {
+      gameState.mouseSensitivity = savedMouse;
+    }
+    const savedPad = parseFloat(localStorage.getItem('skymeadow_pad_sens'));
+    if (!Number.isNaN(savedPad) && savedPad >= 0.3 && savedPad <= 3.0) {
+      gameState.padSensitivity = savedPad;
+    }
+    const savedMusic = parseFloat(localStorage.getItem('skymeadow_music_vol'));
+    if (!Number.isNaN(savedMusic) && savedMusic >= 0 && savedMusic <= 1) {
+      sound.musicVolume = savedMusic;
+    }
+  } catch (_) {}
+
+  dom.mouseSensSlider.value = gameState.mouseSensitivity.toFixed(1);
+  dom.mouseSensValue.textContent = `${gameState.mouseSensitivity.toFixed(1)}x`;
+  dom.padSensSlider.value = gameState.padSensitivity.toFixed(1);
+  dom.padSensValue.textContent = `${gameState.padSensitivity.toFixed(1)}x`;
+  dom.musicVolSlider.value = String(Math.round(sound.musicVolume * 100));
+  dom.musicVolValue.textContent = `${Math.round(sound.musicVolume * 100)}%`;
+
+  dom.mouseSensSlider.addEventListener('input', () => {
+    gameState.mouseSensitivity = parseFloat(dom.mouseSensSlider.value);
+    dom.mouseSensValue.textContent = `${gameState.mouseSensitivity.toFixed(1)}x`;
+    try { localStorage.setItem('skymeadow_mouse_sens', String(gameState.mouseSensitivity)); } catch (_) {}
+  });
+
+  dom.padSensSlider.addEventListener('input', () => {
+    gameState.padSensitivity = parseFloat(dom.padSensSlider.value);
+    dom.padSensValue.textContent = `${gameState.padSensitivity.toFixed(1)}x`;
+    try { localStorage.setItem('skymeadow_pad_sens', String(gameState.padSensitivity)); } catch (_) {}
+  });
+
+  dom.musicVolSlider.addEventListener('input', () => {
+    const pct = parseInt(dom.musicVolSlider.value, 10);
+    sound.musicVolume = pct / 100;
+    dom.musicVolValue.textContent = `${pct}%`;
+    try { localStorage.setItem('skymeadow_music_vol', String(sound.musicVolume)); } catch (_) {}
+  });
 
   // ==================== SCÈNE THREE.JS ====================
   const renderer = new THREE.WebGLRenderer({
@@ -611,8 +1016,10 @@
 
   const textures = createTextures(renderer.capabilities.getMaxAnisotropy());
 
-  // ==================== CIEL DYNAMIQUE & ÉCLAIRAGE ====================
+  // ==================== CIEL DYNAMIQUE (CYCLE JOUR-NUIT) & ÉCLAIRAGE ====================
+  const DAY_CYCLE_SECONDS = 150;
   const sunDir = new THREE.Vector3(0.56, 0.72, -0.41).normalize();
+  const activeLightDir = new THREE.Vector3().copy(sunDir);
 
   const skyGeo = new THREE.SphereGeometry(420, 32, 20);
   const skyMat = new THREE.ShaderMaterial({
@@ -620,7 +1027,9 @@
     depthWrite: false,
     uniforms: {
       uSunDir: { value: sunDir },
-      uTime: { value: 0 }
+      uTime: { value: 0 },
+      uDayFactor: { value: 1.0 },
+      uTwilight: { value: 0.0 }
     },
     vertexShader: `
       varying vec3 vWorldDir;
@@ -634,6 +1043,8 @@
       varying vec3 vWorldDir;
       uniform vec3 uSunDir;
       uniform float uTime;
+      uniform float uDayFactor;
+      uniform float uTwilight;
 
       float hash(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -653,25 +1064,58 @@
         vec3 d = normalize(vWorldDir);
         float h = d.y;
 
-        vec3 zenith = vec3(0.14, 0.45, 0.85);
-        vec3 horizon = vec3(0.68, 0.86, 0.98);
-        vec3 abyss = vec3(0.16, 0.28, 0.44);
+        vec3 dayZenith = vec3(0.14, 0.45, 0.85);
+        vec3 dayHorizon = vec3(0.68, 0.86, 0.98);
+        vec3 dayAbyss = vec3(0.16, 0.28, 0.44);
+
+        vec3 nightZenith = vec3(0.02, 0.04, 0.11);
+        vec3 nightHorizon = vec3(0.06, 0.10, 0.20);
+        vec3 nightAbyss = vec3(0.02, 0.04, 0.09);
+
+        vec3 zenith = mix(nightZenith, dayZenith, uDayFactor);
+        vec3 horizon = mix(nightHorizon, dayHorizon, uDayFactor);
+        vec3 abyss = mix(nightAbyss, dayAbyss, uDayFactor);
+
+        // Lueur orangée / rosée à l'aube et au crépuscule
+        horizon = mix(horizon, vec3(0.96, 0.50, 0.30), uTwilight * 0.65);
+        zenith = mix(zenith, vec3(0.24, 0.20, 0.45), uTwilight * 0.42);
 
         vec3 skyCol = h >= 0.0
           ? mix(horizon, zenith, pow(clamp(h, 0.0, 1.0), 0.58))
           : mix(horizon, abyss, pow(clamp(-h, 0.0, 1.0), 0.45));
 
-        // Halo solaire réaliste
+        // Étoiles scintillantes la nuit
+        float nightMask = clamp(1.0 - uDayFactor * 1.35, 0.0, 1.0);
+        if (nightMask > 0.02 && h > 0.02) {
+          vec2 starUv = floor(vec2(atan(d.z, d.x) * 42.0, asin(clamp(d.y, -1.0, 1.0)) * 42.0));
+          float s = hash(starUv);
+          if (s > 0.984) {
+            float twinkle = 0.6 + 0.4 * sin(uTime * 3.2 + s * 100.0);
+            skyCol += vec3(0.88, 0.94, 1.0) * nightMask * twinkle * smoothstep(0.02, 0.25, h) * 0.9;
+          }
+        }
+
+        // Soleil + halo
         float sunAmt = max(dot(d, uSunDir), 0.0);
-        skyCol += vec3(1.0, 0.88, 0.65) * pow(sunAmt, 10.0) * 0.28;
-        skyCol += vec3(1.0, 0.97, 0.86) * smoothstep(0.997, 0.9994, sunAmt) * 1.4;
+        float sunVis = smoothstep(-0.1, 0.15, uSunDir.y);
+        skyCol += vec3(1.0, 0.78, 0.48) * pow(sunAmt, 8.0) * (0.25 + uTwilight * 0.45) * sunVis;
+        skyCol += vec3(1.0, 0.97, 0.86) * smoothstep(0.997, 0.9994, sunAmt) * 1.45 * sunVis;
+
+        // Lune opposée au soleil
+        vec3 moonDir = -uSunDir;
+        float moonAmt = max(dot(d, moonDir), 0.0);
+        float moonVis = smoothstep(-0.08, 0.16, moonDir.y);
+        skyCol += vec3(0.55, 0.72, 1.0) * pow(moonAmt, 16.0) * 0.18 * moonVis;
+        skyCol += vec3(0.92, 0.96, 1.0) * smoothstep(0.9982, 0.9992, moonAmt) * 1.15 * moonVis;
 
         // Voiles de nuages doux en altitude
         if (h > 0.03) {
           vec2 uv = d.xz / (h + 0.16) * 1.6 + vec2(uTime * 0.012, uTime * 0.006);
           float c = noise(uv * 2.0) * 0.6 + noise(uv * 4.5) * 0.4;
           float cloudMask = smoothstep(0.56, 0.82, c) * smoothstep(0.03, 0.25, h);
-          skyCol = mix(skyCol, vec3(0.98, 0.99, 1.0), cloudMask * 0.55);
+          vec3 cloudTint = mix(vec3(0.16, 0.22, 0.34), vec3(0.98, 0.99, 1.0), uDayFactor);
+          cloudTint = mix(cloudTint, vec3(1.0, 0.72, 0.56), uTwilight * 0.55);
+          skyCol = mix(skyCol, cloudTint, cloudMask * 0.55);
         }
 
         gl_FragColor = vec4(skyCol, 1.0);
@@ -856,6 +1300,7 @@
           grassIndices: [],
           totalTufts: 0,
           cutTufts: 0,
+          everCutTufts: 0,
           blockIdx
         };
         surfaceMap.set(keyXZ(x, z), cell);
@@ -876,6 +1321,8 @@
               cellKey: keyXZ(x, z),
               islandId,
               cut: false,
+              everCut: false,
+              regrowTimer: 0,
               animCut: 1.0
             });
             cell.grassIndices.push(idx);
@@ -946,11 +1393,16 @@
   const grassBlockInst = new THREE.InstancedMesh(boxGeo, grassBlockMaterials, topGrassCells.length);
   grassBlockInst.receiveShadow = true;
   grassBlockInst.castShadow = true;
+  grassBlockInst.frustumCulled = false;
+
+  // Blocs de terre affichés lorsque toute l'herbe d'un bloc est ramassée
+  const mowedDirtBlockInst = new THREE.InstancedMesh(boxGeo, dirtMat, topGrassCells.length);
+  mowedDirtBlockInst.receiveShadow = true;
+  mowedDirtBlockInst.castShadow = true;
+  mowedDirtBlockInst.frustumCulled = false;
 
   const uncutColor = new THREE.Color(0xffffff);
-  const uncutColorIsland2 = new THREE.Color(0xf6f0b2);
-  const mowedColorA = new THREE.Color(0xb8f09c);
-  const mowedColorB = new THREE.Color(0x9ee082);
+  const uncutColorIsland2 = new THREE.Color(0xd2b35c); // Sol doré des champs de blé
 
   topGrassCells.forEach((b, i) => {
     dummy.position.set(b.x, b.y, b.z);
@@ -959,10 +1411,46 @@
     dummy.updateMatrix();
     grassBlockInst.setMatrixAt(i, dummy.matrix);
     grassBlockInst.setColorAt(i, b.islandId === 2 ? uncutColorIsland2 : uncutColor);
+
+    dummy.position.set(0, -100, 0);
+    dummy.scale.set(0, 0, 0);
+    dummy.updateMatrix();
+    mowedDirtBlockInst.setMatrixAt(i, dummy.matrix);
   });
   grassBlockInst.instanceMatrix.needsUpdate = true;
   if (grassBlockInst.instanceColor) grassBlockInst.instanceColor.needsUpdate = true;
+  mowedDirtBlockInst.instanceMatrix.needsUpdate = true;
   scene.add(grassBlockInst);
+  scene.add(mowedDirtBlockInst);
+
+  function setCellSoilState(cell, isDirt) {
+    if (!cell || cell.blockIdx < 0) return;
+    if (isDirt) {
+      dummy.position.set(0, -100, 0);
+      dummy.scale.set(0, 0, 0);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      grassBlockInst.setMatrixAt(cell.blockIdx, dummy.matrix);
+
+      dummy.position.set(cell.x, cell.y, cell.z);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      mowedDirtBlockInst.setMatrixAt(cell.blockIdx, dummy.matrix);
+    } else {
+      dummy.position.set(cell.x, cell.y, cell.z);
+      dummy.scale.set(1, 1, 1);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      grassBlockInst.setMatrixAt(cell.blockIdx, dummy.matrix);
+
+      dummy.position.set(0, -100, 0);
+      dummy.scale.set(0, 0, 0);
+      dummy.updateMatrix();
+      mowedDirtBlockInst.setMatrixAt(cell.blockIdx, dummy.matrix);
+    }
+    grassBlockInst.instanceMatrix.needsUpdate = true;
+    mowedDirtBlockInst.instanceMatrix.needsUpdate = true;
+  }
 
   function addStaticBlocks(blocks, material, castShadow = true, receiveShadow = true) {
     if (!blocks.length) return null;
@@ -1012,6 +1500,7 @@
   addStaticBlocks(waterBlocks, waterMat, false, true);
 
   // Lanternes chaleureuses sur les arbres
+  const treeLights = [];
   const lanternGeo = new THREE.BoxGeometry(0.32, 0.42, 0.32);
   const lanternMat = new THREE.MeshStandardMaterial({
     color: 0xffd77a,
@@ -1024,9 +1513,10 @@
     m.position.set(lp.x, lp.y, lp.z);
     scene.add(m);
     if (idx % 2 === 0) {
-      const pl = new THREE.PointLight(0xffb85c, 0.8, 9);
+      const pl = new THREE.PointLight(0xffb85c, 0.6, 11);
       pl.position.set(lp.x, lp.y - 0.2, lp.z);
       scene.add(pl);
+      treeLights.push(pl);
     }
   });
 
@@ -1085,72 +1575,98 @@
     }
   }
 
-  // ==================== HERBE 3D ANIMÉE AU VENT (INSTANCED SHADER) ====================
+  // ==================== HERBE (ÎLE 1) & BLÉ (ÎLE 2) ANIMÉS AU VENT ====================
   const grassBladeGeo = createGrassTuftGeometry();
+  const wheatStalkGeo = createWheatStalkGeometry();
   const grassUniforms = {
     uTime: { value: 0 },
     uPlayerPos: { value: new THREE.Vector3() }
   };
 
-  const grassMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.62,
-    metalness: 0.04,
-    side: THREE.DoubleSide
+  function createFoliageMaterial(maxHeight) {
+    const mat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.62,
+      metalness: 0.04,
+      side: THREE.DoubleSide
+    });
+
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = grassUniforms.uTime;
+      shader.uniforms.uPlayerPos = grassUniforms.uPlayerPos;
+
+      shader.vertexShader = `
+        uniform float uTime;
+        uniform vec3 uPlayerPos;
+      ` + shader.vertexShader;
+
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `
+        #include <begin_vertex>
+        vec4 instWorld = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        float hFactor = clamp(position.y / ${maxHeight.toFixed(2)}, 0.0, 1.0);
+        float wind = sin(uTime * 2.4 + instWorld.x * 0.45 + instWorld.z * 0.35) * 0.14
+                   + cos(uTime * 3.7 + instWorld.z * 0.8) * 0.05;
+        transformed.x += wind * hFactor * hFactor;
+        transformed.z += wind * 0.65 * hFactor * hFactor;
+
+        // Inclinaison souple au passage du joueur / tracteur
+        vec2 toGrass = instWorld.xz - uPlayerPos.xz;
+        float pDist = length(toGrass);
+        if (pDist < 2.2 && pDist > 0.01) {
+          float push = (1.0 - pDist / 2.2) * 0.48 * hFactor;
+          vec2 dir = toGrass / pDist;
+          transformed.x += dir.x * push;
+          transformed.z += dir.y * push;
+          transformed.y -= push * 0.25;
+        }
+        `
+      );
+    };
+    return mat;
+  }
+
+  const grassMat = createFoliageMaterial(0.68);
+  const wheatMat = createFoliageMaterial(1.18);
+
+  const island1Tufts = [];
+  const island2Tufts = [];
+  grassTufts.forEach((g) => {
+    if (g.islandId === 1) {
+      g.instIdx = island1Tufts.length;
+      island1Tufts.push(g);
+    } else {
+      g.instIdx = island2Tufts.length;
+      island2Tufts.push(g);
+    }
   });
 
-  grassMat.onBeforeCompile = (shader) => {
-    shader.uniforms.uTime = grassUniforms.uTime;
-    shader.uniforms.uPlayerPos = grassUniforms.uPlayerPos;
-
-    shader.vertexShader = `
-      uniform float uTime;
-      uniform vec3 uPlayerPos;
-    ` + shader.vertexShader;
-
-    shader.vertexShader = shader.vertexShader.replace(
-      '#include <begin_vertex>',
-      `
-      #include <begin_vertex>
-      vec4 instWorld = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-      float hFactor = clamp(position.y / 0.68, 0.0, 1.0);
-      float wind = sin(uTime * 2.4 + instWorld.x * 0.45 + instWorld.z * 0.35) * 0.14
-                 + cos(uTime * 3.7 + instWorld.z * 0.8) * 0.05;
-      transformed.x += wind * hFactor * hFactor;
-      transformed.z += wind * 0.65 * hFactor * hFactor;
-
-      // Inclinaison souple au passage du joueur / tracteur
-      vec2 toGrass = instWorld.xz - uPlayerPos.xz;
-      float pDist = length(toGrass);
-      if (pDist < 2.2 && pDist > 0.01) {
-        float push = (1.0 - pDist / 2.2) * 0.48 * hFactor;
-        vec2 dir = toGrass / pDist;
-        transformed.x += dir.x * push;
-        transformed.z += dir.y * push;
-        transformed.y -= push * 0.25;
-      }
-      `
-    );
-  };
-
-  const grassInst = new THREE.InstancedMesh(grassBladeGeo, grassMat, grassTufts.length);
+  const grassInst = new THREE.InstancedMesh(grassBladeGeo, grassMat, island1Tufts.length);
   grassInst.castShadow = true;
   grassInst.receiveShadow = true;
+  grassInst.frustumCulled = false;
 
-  const goldTint = new THREE.Color(1.08, 1.02, 0.68);
-  const normalTint = new THREE.Color(1.0, 1.0, 1.0);
+  const wheatInst = new THREE.InstancedMesh(wheatStalkGeo, wheatMat, island2Tufts.length);
+  wheatInst.castShadow = true;
+  wheatInst.receiveShadow = true;
+  wheatInst.frustumCulled = false;
 
-  grassTufts.forEach((g, i) => {
+  grassTufts.forEach((g) => {
     dummy.position.set(g.x, g.y, g.z);
     dummy.rotation.set(0, g.rotY, 0);
     dummy.scale.set(g.scale, g.scale, g.scale);
     dummy.updateMatrix();
-    grassInst.setMatrixAt(i, dummy.matrix);
-    grassInst.setColorAt(i, g.islandId === 2 ? goldTint : normalTint);
+    if (g.islandId === 1) {
+      grassInst.setMatrixAt(g.instIdx, dummy.matrix);
+    } else {
+      wheatInst.setMatrixAt(g.instIdx, dummy.matrix);
+    }
   });
   grassInst.instanceMatrix.needsUpdate = true;
-  if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
+  wheatInst.instanceMatrix.needsUpdate = true;
   scene.add(grassInst);
+  scene.add(wheatInst);
 
   // ==================== PARTICULES DE COUPE & RADAR ====================
   const clipCount = 260;
@@ -1311,6 +1827,22 @@
     };
     vmGroups.harvester = harvester;
 
+    // 6: Petite Tente pliée tenue en main
+    const tentHand = new THREE.Group();
+    const tentRoll = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.11, 0.11, 0.56, 10),
+      new THREE.MeshStandardMaterial({ color: 0x269e63, roughness: 0.85 })
+    );
+    tentRoll.rotation.set(Math.PI / 2.2, 0.15, 0.3);
+    tentRoll.position.set(0.36, -0.32, -0.58);
+    const strapA = new THREE.Mesh(new THREE.CylinderGeometry(0.116, 0.116, 0.05, 10), oakMat);
+    strapA.rotation.copy(tentRoll.rotation);
+    strapA.position.set(0.34, -0.30, -0.48);
+    const strapB = strapA.clone();
+    strapB.position.set(0.38, -0.34, -0.68);
+    tentHand.add(tentRoll, strapA, strapB);
+    vmGroups.tent = tentHand;
+
     Object.values(vmGroups).forEach(g => {
       g.visible = false;
       viewmodelRoot.add(g);
@@ -1323,6 +1855,278 @@
     Object.entries(vmGroups).forEach(([id, grp]) => {
       grp.visible = id === activeTool.id && gameState.started;
     });
+  }
+
+  // ==================== PETITE TENTE 3D, PRÉVISUALISATION & SOMMEIL ====================
+  function buildTentMesh(isGhost = false) {
+    const group = new THREE.Group();
+    const ghostMats = [];
+
+    const makeMat = (color, emissive = 0x000000, emissiveIntensity = 0) => {
+      if (isGhost) {
+        const m = new THREE.MeshBasicMaterial({
+          color: 0x2ee58a,
+          transparent: true,
+          opacity: 0.48,
+          depthWrite: false
+        });
+        ghostMats.push(m);
+        return m;
+      }
+      return new THREE.MeshStandardMaterial({
+        color,
+        emissive,
+        emissiveIntensity,
+        roughness: 0.82
+      });
+    };
+
+    const canvasMat = makeMat(0x289961);
+    const trimMat = makeMat(0xebd8b0);
+    const woodPoleMat = makeMat(0x7c5333);
+    const bedMat = makeMat(0xd99b52);
+    const lanternGlowMat = makeMat(0xffe184, 0xffaa33, 1.5);
+
+    // Tapis de sol / couchage
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.08, 1.92), trimMat);
+    floor.position.set(0, 0.04, 0);
+    const sleepingBag = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 1.45), bedMat);
+    sleepingBag.position.set(0, 0.12, -0.05);
+    const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.12, 0.34), trimMat);
+    pillow.position.set(0, 0.20, -0.58);
+
+    // Toit en A incliné (deux pans)
+    const slopeGeo = new THREE.BoxGeometry(1.22, 0.06, 2.0);
+    const leftSlope = new THREE.Mesh(slopeGeo, canvasMat);
+    leftSlope.position.set(-0.44, 0.64, 0);
+    leftSlope.rotation.z = 0.86;
+    const rightSlope = new THREE.Mesh(slopeGeo, canvasMat);
+    rightSlope.position.set(0.44, 0.64, 0);
+    rightSlope.rotation.z = -0.86;
+
+    // Panneau arrière triangulaire (approché)
+    const backWall = new THREE.Mesh(new THREE.ConeGeometry(0.86, 1.15, 4), canvasMat);
+    backWall.rotation.y = Math.PI / 4;
+    backWall.scale.set(1.2, 1.0, 0.08);
+    backWall.position.set(0, 0.58, -0.94);
+
+    // Poutre faîtière et piquets
+    const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.06, 8), woodPoleMat);
+    ridge.rotation.x = Math.PI / 2;
+    ridge.position.set(0, 1.14, 0);
+    const frontPost = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.16, 8), woodPoleMat);
+    frontPost.position.set(0, 0.58, 0.96);
+
+    // Petite lanterne à l'entrée
+    const miniLantern = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.14), lanternGlowMat);
+    miniLantern.position.set(0, 0.98, 0.86);
+
+    group.add(floor, sleepingBag, pillow, leftSlope, rightSlope, backWall, ridge, frontPost, miniLantern);
+
+    if (isGhost) {
+      const ringGeo = new THREE.RingGeometry(0.95, 1.08, 28);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x2ee58a,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.78,
+        depthWrite: false
+      });
+      ghostMats.push(ringMat);
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.03;
+      group.add(ring);
+    } else {
+      group.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+        }
+      });
+    }
+
+    group.userData = { ghostMats };
+    return group;
+  }
+
+  const placedTentGroup = buildTentMesh(false);
+  placedTentGroup.visible = false;
+  scene.add(placedTentGroup);
+
+  const tentLight = new THREE.PointLight(0xffb85c, 0, 10);
+  scene.add(tentLight);
+
+  const tentPreviewGroup = buildTentMesh(true);
+  tentPreviewGroup.visible = false;
+  scene.add(tentPreviewGroup);
+
+  const tentState = {
+    placed: false,
+    x: 0,
+    y: 0,
+    z: 0,
+    rotY: 0,
+    previewValid: false,
+    previewX: 0,
+    previewY: 0,
+    previewZ: 0
+  };
+
+  function isSleepTime() {
+    return gameState.dayTime >= 0.71 || gameState.dayTime < 0.22;
+  }
+
+  function updateTentPreview() {
+    const activeTool = TOOLS[gameState.activeToolIndex];
+    const holdingTent =
+      gameState.started &&
+      !gameState.paused &&
+      !gameState.shopOpen &&
+      !gameState.victoryOpen &&
+      !gameState.sleeping &&
+      activeTool &&
+      activeTool.id === 'tent';
+
+    if (!holdingTent) {
+      tentPreviewGroup.visible = false;
+      tentState.previewValid = false;
+      return;
+    }
+
+    // Raycast léger vers le sol devant la caméra
+    const dir = new THREE.Vector3();
+    camera.getWorldDirection(dir);
+    let hitCell = null;
+    let hitX = player.x;
+    let hitZ = player.z;
+
+    for (let dist = 1.4; dist <= 6.2; dist += 0.22) {
+      const px = camera.position.x + dir.x * dist;
+      const py = camera.position.y + dir.y * dist;
+      const pz = camera.position.z + dir.z * dist;
+      const gx = Math.round(px);
+      const gz = Math.round(pz);
+      const cell = surfaceMap.get(keyXZ(gx, gz));
+      if (cell && py <= cell.topY + 0.65 && py >= cell.topY - 0.8) {
+        hitCell = cell;
+        hitX = px;
+        hitZ = pz;
+        break;
+      }
+    }
+
+    // Fallback devant le joueur si le regard est presque horizontal
+    if (!hitCell) {
+      const fx = player.x - Math.sin(player.yaw) * 3.0;
+      const fz = player.z - Math.cos(player.yaw) * 3.0;
+      const fallbackCell = surfaceMap.get(keyXZ(Math.round(fx), Math.round(fz)));
+      if (fallbackCell) {
+        hitCell = fallbackCell;
+        hitX = fx;
+        hitZ = fz;
+      }
+    }
+
+    if (!hitCell) {
+      tentPreviewGroup.visible = false;
+      tentState.previewValid = false;
+      return;
+    }
+
+    const gx = Math.round(hitX);
+    const gz = Math.round(hitZ);
+    const valid =
+      hitCell.type === 'grass' &&
+      !solidSet.has(keyXYZ(gx, hitCell.topY + 1, gz)) &&
+      Math.hypot(hitX - player.x, hitZ - player.z) >= 1.25;
+
+    tentState.previewValid = valid;
+    tentState.previewX = hitX;
+    tentState.previewY = hitCell.topY + 0.5;
+    tentState.previewZ = hitZ;
+
+    tentPreviewGroup.visible = true;
+    tentPreviewGroup.position.set(hitX, tentState.previewY, hitZ);
+    tentPreviewGroup.rotation.y = player.yaw;
+
+    const previewColor = valid ? 0x2ee58a : 0xff5d6c;
+    tentPreviewGroup.userData.ghostMats.forEach((m) => m.color.setHex(previewColor));
+  }
+
+  function placeTent() {
+    if (!tentState.previewValid) {
+      showToast('Impossible de poser la tente ici : visez un terrain plat.', 'tent');
+      return;
+    }
+    tentState.placed = true;
+    tentState.x = tentState.previewX;
+    tentState.y = tentState.previewY;
+    tentState.z = tentState.previewZ;
+    tentState.rotY = player.yaw;
+
+    placedTentGroup.position.set(tentState.x, tentState.y, tentState.z);
+    placedTentGroup.rotation.y = tentState.rotY;
+    placedTentGroup.visible = true;
+    tentLight.position.set(tentState.x, tentState.y + 0.95, tentState.z);
+
+    tentPreviewGroup.visible = false;
+    sound.playPlace();
+
+    // Repasse automatiquement à l'outil de tonte précédent
+    equipTool(gameState.lastHarvestToolIndex || 0);
+    showToast('Petite Tente posée ! Approchez-vous le soir/la nuit et appuyez sur [E] pour dormir.', 'tent');
+  }
+
+  function isNearPlacedTent() {
+    if (!tentState.placed) return false;
+    return Math.hypot(player.x - tentState.x, player.z - tentState.z) <= 3.4 &&
+      Math.abs(player.y - tentState.y) <= 2.2;
+  }
+
+  function packTent() {
+    if (!isNearPlacedTent()) return;
+    tentState.placed = false;
+    placedTentGroup.visible = false;
+    tentLight.intensity = 0;
+    sound.playPlace();
+    const tentIdx = TOOLS.findIndex(t => t.id === 'tent');
+    if (tentIdx >= 0 && gameState.ownedTools.has('tent')) {
+      equipTool(tentIdx);
+    }
+    showToast('Petite Tente rangée dans votre main.', 'tent');
+  }
+
+  function sleepInTent() {
+    if (gameState.sleeping || !isNearPlacedTent()) return;
+    if (!isSleepTime()) {
+      showToast('Vous ne pouvez dormir que le soir ou la nuit !', 'sun');
+      return;
+    }
+
+    gameState.sleeping = true;
+    sound.playSleep();
+    sound.updateEngine(false, 0, false);
+    dom.sleepText.textContent = 'Vous dormez paisiblement sous la tente... Le soleil se lève.';
+    dom.sleepOverlay.classList.remove('hidden');
+    requestAnimationFrame(() => dom.sleepOverlay.classList.add('active'));
+
+    setTimeout(() => {
+      gameState.dayTime = 0.26; // Lever du jour doré (~06:15)
+      // Fait légèrement avancer la repousse naturelle pendant la nuit
+      for (let i = 0; i < grassTufts.length; i++) {
+        const g = grassTufts[i];
+        if (g.cut && g.regrowTimer > 0) {
+          g.regrowTimer = Math.max(0.5, g.regrowTimer - 12);
+        }
+      }
+      dom.sleepOverlay.classList.remove('active');
+      setTimeout(() => {
+        dom.sleepOverlay.classList.add('hidden');
+        gameState.sleeping = false;
+        showToast('Bonjour ! La nuit est passée, place à une belle journée.', 'sun');
+      }, 450);
+    }, 1050);
   }
 
   // ==================== JOUEUR & PHYSIQUE ====================
@@ -1346,13 +2150,34 @@
   let mouseDown = false;
   let pointerLocked = false;
 
-  // ==================== CONTRÔLES CLAVIER & SOURIS ====================
-  document.addEventListener('pointerlockchange', () => {
-    pointerLocked = document.pointerLockElement === dom.canvas;
-    if (!pointerLocked && gameState.started && !gameState.shopOpen && !gameState.victoryOpen) {
-      gameState.paused = true;
+  // ==================== CONTRÔLES CLAVIER, SOURIS & MANETTE ====================
+  const padInput = {
+    connected: false,
+    moveF: 0,
+    moveR: 0,
+    mow: false,
+    jump: false,
+    prevButtons: []
+  };
+
+  function togglePauseMenu(forceState = null) {
+    if (!gameState.started || gameState.shopOpen || gameState.victoryOpen) return;
+    const next = forceState !== null ? forceState : !gameState.paused;
+    gameState.paused = next;
+    if (next) {
+      if (document.pointerLockElement) document.exitPointerLock();
       dom.pauseModal.classList.remove('hidden');
       sound.updateEngine(false, 0, false);
+    } else {
+      dom.pauseModal.classList.add('hidden');
+      if (!gameState.gamepadMode) requestLock();
+    }
+  }
+
+  document.addEventListener('pointerlockchange', () => {
+    pointerLocked = document.pointerLockElement === dom.canvas;
+    if (!pointerLocked && gameState.started && !gameState.shopOpen && !gameState.victoryOpen && !gameState.paused) {
+      togglePauseMenu(true);
     }
   });
 
@@ -1366,17 +2191,24 @@
 
   document.addEventListener('mousemove', (e) => {
     if (!pointerLocked || !gameState.started || gameState.paused || gameState.shopOpen) return;
-    const sens = 0.0021;
+    gameState.gamepadMode = false;
+    const sens = 0.0021 * gameState.mouseSensitivity;
     player.yaw -= e.movementX * sens;
     player.pitch = Math.max(-1.42, Math.min(1.42, player.pitch - e.movementY * sens));
   });
 
   document.addEventListener('mousedown', (e) => {
     if (e.button !== 0) return;
-    if (!gameState.started || gameState.paused || gameState.shopOpen || gameState.victoryOpen) return;
+    if (!gameState.started || gameState.paused || gameState.shopOpen || gameState.victoryOpen || gameState.sleeping) return;
+    gameState.gamepadMode = false;
     sound.init();
     if (!pointerLocked) {
       requestLock();
+    }
+    const activeTool = TOOLS[gameState.activeToolIndex];
+    if (activeTool.isPlaceable) {
+      placeTent();
+      return;
     }
     mouseDown = true;
     tryHarvest(false);
@@ -1388,7 +2220,10 @@
 
   window.addEventListener('wheel', (e) => {
     if (!gameState.started || gameState.paused || gameState.shopOpen) return;
-    const dir = e.deltaY > 0 ? 1 : -1;
+    cycleOwnedTool(e.deltaY > 0 ? 1 : -1);
+  });
+
+  function cycleOwnedTool(dir) {
     let idx = gameState.activeToolIndex;
     for (let step = 0; step < TOOLS.length; step++) {
       idx = (idx + dir + TOOLS.length) % TOOLS.length;
@@ -1397,6 +2232,20 @@
         break;
       }
     }
+  }
+
+  window.addEventListener('gamepadconnected', () => {
+    dom.gamepadBadge.classList.remove('hidden');
+    if (gameState.started) showToast('Manette connectée !', 'gamepad');
+  });
+
+  window.addEventListener('gamepaddisconnected', () => {
+    dom.gamepadBadge.classList.add('hidden');
+    padInput.connected = false;
+    padInput.moveF = 0;
+    padInput.moveR = 0;
+    padInput.mow = false;
+    padInput.jump = false;
   });
 
   window.addEventListener('keydown', (e) => {
@@ -1405,20 +2254,30 @@
 
     if (!gameState.started) return;
 
-    if (code === 'KeyB' || code === 'Tab') {
+    if (code === 'Escape') {
+      if (gameState.shopOpen) {
+        toggleShop(false);
+      } else if (!pointerLocked && !gameState.victoryOpen) {
+        togglePauseMenu();
+      }
+    } else if (code === 'KeyB' || code === 'Tab') {
       e.preventDefault();
       if (!gameState.victoryOpen) toggleShop();
     } else if (code === 'KeyM') {
       toggleMute();
     } else if (code === 'KeyR') {
       triggerRadar();
+    } else if (code === 'KeyE') {
+      if (isNearPlacedTent()) sleepInTent();
+    } else if (code === 'KeyF') {
+      if (isNearPlacedTent()) packTent();
     } else if (code.startsWith('Digit')) {
       const slot = parseInt(code.replace('Digit', ''), 10) - 1;
       if (slot >= 0 && slot < TOOLS.length) {
         if (gameState.ownedTools.has(TOOLS[slot].id)) {
           equipTool(slot);
         } else {
-          showToast(`🔒 ${TOOLS[slot].name} coûte ${formatMoney(TOOLS[slot].price)} (Boutique [B])`);
+          showToast(`${TOOLS[slot].name} coûte ${formatMoney(TOOLS[slot].price)} (Boutique [B])`, 'lock');
         }
       }
     }
@@ -1434,8 +2293,12 @@
   }
 
   let toastTimer = null;
-  function showToast(msg) {
-    dom.toastBanner.textContent = msg;
+  function showToast(msg, iconKey = null) {
+    if (iconKey && ICONS[iconKey]) {
+      dom.toastBanner.innerHTML = `${ICONS[iconKey]}<span>${msg}</span>`;
+    } else {
+      dom.toastBanner.textContent = msg;
+    }
     dom.toastBanner.classList.remove('hidden');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => dom.toastBanner.classList.add('hidden'), 2800);
@@ -1456,7 +2319,7 @@
       const g = grassTufts[i];
       if (g.islandId === islandId) {
         total++;
-        if (g.cut) cut++;
+        if (g.everCut) cut++;
       }
     }
     return { total, cut };
@@ -1476,15 +2339,15 @@
     const pct = total > 0 ? (cut / total) * 100 : 100;
 
     if (displayIsland === 1) {
-      dom.islandTitle.textContent = '🌿 Île n°1 : Prairie Céleste';
+      dom.islandTitle.innerHTML = `${ICONS.grass}<span>Île n°1 : Prairie Céleste</span>`;
       dom.islandHint.textContent = pct >= 100
-        ? 'Île n°1 complétée ! Traversez le pont vers l’Île n°2 !'
-        : `Encore ${total - cut} touffes à tondre pour débloquer l’Île n°2`;
+        ? 'Île n°1 complétée ! Traversez le pont vers les Champs de Blé (Île n°2) !'
+        : `Encore ${total - cut} touffes d’herbe à tondre pour débloquer l’Île n°2`;
     } else {
-      dom.islandTitle.textContent = '🌾 Île n°2 : Plateau Doré';
+      dom.islandTitle.innerHTML = `${ICONS.wheat}<span>Île n°2 : Champs de Blé</span>`;
       dom.islandHint.textContent = pct >= 100
-        ? '🏆 Toutes les îles célestes sont tondues à 100 % !'
-        : `Herbe dorée (12 $ / touffe) — Encore ${total - cut} touffes restantes`;
+        ? 'L’herbe de l’Île n°1 et tout le blé de l’Île n°2 ont été récoltés à 100 % !'
+        : `Blé doré (12 $ / gerbe) — Encore ${total - cut} épis de blé à moissonner`;
     }
 
     dom.progressNumbers.textContent = `${cut} / ${total} (${pct.toFixed(1)}%)`;
@@ -1510,7 +2373,7 @@
       slot.className = `hotbar-slot ${owned ? 'owned' : 'locked'} ${active ? 'active' : ''}`;
       slot.innerHTML = `
         <span class="slot-key">${idx + 1}</span>
-        <span class="slot-icon">${tool.icon}</span>
+        <span class="slot-icon">${ICONS[tool.id]}</span>
         <span class="slot-price">${owned ? (active ? 'Actif' : 'Prêt') : `${tool.price}$`}</span>
       `;
       slot.addEventListener('click', () => {
@@ -1528,16 +2391,21 @@
   function equipTool(idx) {
     gameState.activeToolIndex = idx;
     const t = TOOLS[idx];
-    dom.activeToolIcon.textContent = t.icon;
+    if (!t.isPlaceable) {
+      gameState.lastHarvestToolIndex = idx;
+    }
+    dom.activeToolIcon.innerHTML = ICONS[t.id];
     dom.activeToolName.textContent = t.name;
     player.eyeHeight = (t.id === 'tractor' || t.id === 'harvester') ? 2.05 : 1.65;
     updateViewmodelVisibility();
+    updateTentPreview();
     renderHotbar();
   }
 
   function tryHarvest(isAuto) {
     if (player.cutCooldown > 0) return;
     const tool = TOOLS[gameState.activeToolIndex];
+    if (tool.isPlaceable) return;
     if (isAuto && !tool.autoMow) return;
 
     // Position devant le joueur (ou sous le tracteur si véhicule)
@@ -1581,8 +2449,11 @@
     for (let k = 0; k < toCut.length; k++) {
       const idx = toCut[k].index;
       const g = grassTufts[idx];
+      const firstTime = !g.everCut;
       g.cut = true;
+      g.everCut = true;
       g.animCut = 0.99;
+      g.regrowTimer = 26 + Math.random() * 18;
 
       const baseVal = g.islandId === 2 ? 12 : 5;
       earned += baseVal * tool.valueBonus * bladeMult;
@@ -1591,14 +2462,13 @@
 
       spawnGrassBurst(g.x, g.y, g.z, g.islandId === 2);
 
-      // Met à jour la couleur du bloc si toute l'herbe du bloc est coupée (effet bandes de tonte !)
+      // Transforme le bloc en terre lorsque toute l'herbe dessus est ramassée
       const cell = surfaceMap.get(g.cellKey);
       if (cell) {
-        cell.cutTufts++;
-        if (cell.cutTufts >= cell.totalTufts && cell.blockIdx >= 0) {
-          const stripe = ((cell.x + cell.z) & 1) === 0;
-          grassBlockInst.setColorAt(cell.blockIdx, stripe ? mowedColorA : mowedColorB);
-          if (grassBlockInst.instanceColor) grassBlockInst.instanceColor.needsUpdate = true;
+        cell.cutTufts = Math.min(cell.totalTufts, cell.cutTufts + 1);
+        if (firstTime) cell.everCutTufts = Math.min(cell.totalTufts, cell.everCutTufts + 1);
+        if (cell.cutTufts >= cell.totalTufts) {
+          setCellSoilState(cell, true);
         }
       }
     }
@@ -1652,7 +2522,7 @@
 
     dom.victoryTitle.textContent = 'ÎLE N°1 COMPLÉTÉE À 100 % !';
     dom.victoryDesc.textContent =
-      'Bravo ! Toute l’herbe de la Prairie Céleste est coupée. Le Pont Céleste vers l’Île n°2 (Plateau Doré) est apparu (+500 $ de prime) !';
+      'Bravo ! Toute l’herbe de la Prairie Céleste est coupée. Le Pont Céleste vers l’Île n°2 (Champs de Blé) est apparu (+500 $ de prime) !';
     dom.victoryStats.innerHTML = `
       <div class="v-stat">Temps écoulé<strong>${Math.floor(gameState.elapsedSeconds)} s</strong></div>
       <div class="v-stat">Capital actuel<strong>${formatMoney(gameState.money)}</strong></div>
@@ -1672,11 +2542,11 @@
     gameState.victoryOpen = true;
     if (document.pointerLockElement) document.exitPointerLock();
 
-    dom.victoryTitle.textContent = '🏆 MAÎTRE DES ÎLES CÉLESTES !';
+    dom.victoryTitle.textContent = 'MAÎTRE DES ÎLES CÉLESTES !';
     dom.victoryDesc.textContent =
-      'Incroyable ! Vous avez tondu 100 % de l’Île n°1 ET de l’Île n°2 ! Vous régnez sur les prairies célestes.';
+      'Incroyable ! Vous avez tondu 100 % de l’herbe de l’Île n°1 ET moissonné 100 % du blé de l’Île n°2 !';
     dom.victoryStats.innerHTML = `
-      <div class="v-stat">Total herbes tondues<strong>${gameState.totalCutAllTime}</strong></div>
+      <div class="v-stat">Herbe & blé récoltés<strong>${gameState.totalCutAllTime}</strong></div>
       <div class="v-stat">Richesse totale<strong>${formatMoney(gameState.totalEarned)}</strong></div>
     `;
     dom.btnTeleportIsland2.classList.add('hidden');
@@ -1685,7 +2555,8 @@
 
   function triggerRadar() {
     gameState.radarTimer = 6.0;
-    showToast('✨ Radar activé : les herbes restantes brillent sur la carte et dans le ciel !');
+    const label = gameState.activeIslandView === 2 ? 'épis de blé restants brillent' : 'herbes restantes brillent';
+    showToast(`Radar activé : les ${label} sur la carte et dans le ciel !`, 'radar');
   }
 
   // ==================== BOUTIQUE ====================
@@ -1701,7 +2572,7 @@
       let btnText = formatMoney(tool.price);
       if (equipped) {
         btnClass = 'equipped';
-        btnText = 'Équipé ✓';
+        btnText = 'Équipé';
       } else if (owned) {
         btnClass = 'equip';
         btnText = 'Équiper';
@@ -1713,11 +2584,11 @@
       const row = document.createElement('div');
       row.className = `shop-item ${equipped ? 'equipped' : ''}`;
       row.innerHTML = `
-        <div class="shop-item-icon">${tool.icon}</div>
+        <div class="shop-item-icon">${ICONS[tool.id]}</div>
         <div class="shop-item-info">
           <div class="shop-item-title">${tool.name}</div>
           <div class="shop-item-desc">${tool.desc}</div>
-          <div class="shop-item-stats">Rayon ${tool.radius}m • ${tool.autoMow ? 'Tonte AUTO' : `Max ${tool.maxCut}/coup`} • Vitesse x${tool.speedMult}</div>
+          <div class="shop-item-stats">${tool.isPlaceable ? 'Campement • Pose avec prévisualisation • Passer la nuit' : `Rayon ${tool.radius}m • ${tool.autoMow ? 'Tonte AUTO' : `Max ${tool.maxCut}/coup`} • Vitesse x${tool.speedMult}`}</div>
         </div>
         <button class="shop-buy-btn ${btnClass}">${btnText}</button>
       `;
@@ -1735,7 +2606,7 @@
           equipTool(idx);
           sound.playBuy();
           renderShop();
-          showToast(`✅ ${tool.name} acheté et équipé !`);
+          showToast(`${tool.name} acheté et équipé !`, 'check');
         }
       });
 
@@ -1752,13 +2623,13 @@
       const row = document.createElement('div');
       row.className = 'shop-item';
       row.innerHTML = `
-        <div class="shop-item-icon">${up.icon}</div>
+        <div class="shop-item-icon">${ICONS[up.id]}</div>
         <div class="shop-item-info">
           <div class="shop-item-title">${up.name} (Niv. ${lvl}/${up.maxLevel})</div>
           <div class="shop-item-desc">${up.desc}</div>
         </div>
         <button class="shop-buy-btn ${maxed ? 'equipped' : (canBuy ? 'buyable' : 'disabled')}">
-          ${maxed ? 'MAX ✓' : formatMoney(price)}
+          ${maxed ? 'MAX' : formatMoney(price)}
         </button>
       `;
 
@@ -1786,7 +2657,7 @@
       dom.shopModal.classList.remove('hidden');
     } else {
       dom.shopModal.classList.add('hidden');
-      requestLock();
+      if (!gameState.gamepadMode) requestLock();
     }
   }
 
@@ -1837,14 +2708,16 @@
       } else if (cell.type === 'tree') {
         ctx.fillStyle = '#1f5e36';
       } else if (cell.cutTufts >= cell.totalTufts) {
-        ctx.fillStyle = cell.islandId === 2 ? '#78844c' : '#4b6b45';
+        ctx.fillStyle = '#7a5536'; // Terre nue après ramassage
+      } else if (cell.everCutTufts >= cell.totalTufts) {
+        ctx.fillStyle = cell.islandId === 2 ? '#c49635' : '#3b9b5c'; // Repousse (progression déjà acquise)
       } else {
-        ctx.fillStyle = cell.islandId === 2 ? '#d9c54c' : '#26c96e';
+        ctx.fillStyle = cell.islandId === 2 ? '#f0c43d' : '#26c96e'; // Blé doré (île 2) / Herbe (île 1)
       }
       ctx.fillRect(mx - scale * 0.52, my - scale * 0.52, scale * 1.04, scale * 1.04);
     });
 
-    // Mise en évidence des herbes restantes si <= 20 ou radar actif
+    // Mise en évidence des herbes jamais coupées restantes si <= 20 ou radar actif
     const activeCount = getIslandCounts(gameState.activeIslandView);
     const rem = activeCount.total - activeCount.cut;
     if (rem > 0 && (rem <= 20 || gameState.radarTimer > 0)) {
@@ -1852,12 +2725,27 @@
       ctx.fillStyle = '#ffe066';
       for (let i = 0; i < grassTufts.length; i++) {
         const g = grassTufts[i];
-        if (g.cut || g.islandId !== gameState.activeIslandView) continue;
+        if (g.everCut || g.islandId !== gameState.activeIslandView) continue;
         const [mx, my] = toMini(g.x, g.z);
         ctx.beginPath();
         ctx.arc(mx, my, pulse, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+
+    // Marqueur Tente posée sur la mini-map
+    if (tentState.placed) {
+      const [tx, ty] = toMini(tentState.x, tentState.z);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - 5);
+      ctx.lineTo(tx + 5, ty + 4);
+      ctx.lineTo(tx - 5, ty + 4);
+      ctx.closePath();
+      ctx.fillStyle = '#ffd15c';
+      ctx.fill();
+      ctx.strokeStyle = '#091420';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
     }
 
     // Cône de vision vers le haut
@@ -1956,12 +2844,13 @@
   function updatePlayer(dt) {
     const tool = TOOLS[gameState.activeToolIndex];
     const bootMult = 1 + gameState.upgradeLevels.boots * 0.18;
-    const boosting = tool.autoMow && mouseDown;
+    const actionActive = mouseDown || padInput.mow;
+    const boosting = tool.autoMow && actionActive;
     const speed = 6.2 * tool.speedMult * bootMult * (boosting ? 1.38 : 1.0);
 
-    // Direction ZQSD + WASD + Flèches
-    let moveF = 0;
-    let moveR = 0;
+    // Direction ZQSD + WASD + Flèches + Stick Gauche Manette
+    let moveF = padInput.moveF;
+    let moveR = padInput.moveR;
     if (keys['KeyW'] || keys['KeyZ'] || keys['ArrowUp']) moveF += 1;
     if (keys['KeyS'] || keys['ArrowDown']) moveF -= 1;
     if (keys['KeyD'] || keys['ArrowRight']) moveR += 1;
@@ -1975,7 +2864,7 @@
     let wishX = fX * moveF + rX * moveR;
     let wishZ = fZ * moveF + rZ * moveR;
     const wishLen = Math.hypot(wishX, wishZ);
-    if (wishLen > 0.001) {
+    if (wishLen > 1.0) {
       wishX /= wishLen;
       wishZ /= wishLen;
     }
@@ -1984,8 +2873,8 @@
     player.vx += (wishX * speed - player.vx) * Math.min(1, accel * dt);
     player.vz += (wishZ * speed - player.vz) * Math.min(1, accel * dt);
 
-    // Saut
-    if (keys['Space'] && player.onGround) {
+    // Saut (Espace ou Bouton A manette)
+    if ((keys['Space'] || padInput.jump) && player.onGround) {
       player.vy = 7.4 + gameState.upgradeLevels.boots * 0.45;
       player.onGround = false;
       sound.playJump();
@@ -2035,14 +2924,14 @@
       player.vx = 0;
       player.vy = 0;
       player.vz = 0;
-      showToast('☁️ Porté par le vent céleste vers la prairie !');
+      showToast('Porté par le vent céleste vers la prairie !', 'wind');
     }
 
     // Cooldown & tonte continue / auto-tonte tracteur
     if (player.cutCooldown > 0) player.cutCooldown = Math.max(0, player.cutCooldown - dt);
     if (tool.autoMow) {
       tryHarvest(true);
-    } else if (mouseDown && tool.holdCut) {
+    } else if (actionActive && tool.holdCut) {
       tryHarvest(false);
     }
 
@@ -2077,14 +2966,16 @@
         activeVm.position.set(-s * 0.35, 0, -s * 0.15);
         activeVm.rotation.set(0, s * 1.15, s * 0.35);
       } else if (tool.id === 'trimmer') {
-        activeVm.userData.head.rotation.y += dt * (mouseDown ? 28 : 5);
-        activeVm.position.set(0, Math.sin(player.bobPhase * 1.4) * 0.012, mouseDown ? -0.08 : 0);
+        activeVm.userData.head.rotation.y += dt * (actionActive ? 28 : 5);
+        activeVm.position.set(0, Math.sin(player.bobPhase * 1.4) * 0.012, actionActive ? -0.08 : 0);
       } else if (tool.id === 'tractor' || tool.id === 'harvester') {
         const steerTarget = -moveR * 0.42;
         const wg = activeVm.userData.wheelGroup;
         if (wg) wg.rotation.z = THREE.MathUtils.lerp(wg.rotation.z, steerTarget, dt * 10);
         if (activeVm.userData.reel) activeVm.userData.reel.rotation.x += dt * 14;
         activeVm.position.y = Math.sin(performance.now() * 0.05) * 0.004;
+      } else if (tool.id === 'tent') {
+        activeVm.position.set(0, Math.sin(player.bobPhase) * 0.015, 0);
       }
     }
 
@@ -2092,12 +2983,30 @@
     const snapX = Math.round(player.x);
     const snapZ = Math.round(player.z);
     sunLight.target.position.set(snapX, 0, snapZ);
-    sunLight.position.set(snapX + sunDir.x * 75, sunDir.y * 75, snapZ + sunDir.z * 75);
+    sunLight.position.set(snapX + activeLightDir.x * 75, activeLightDir.y * 75, snapZ + activeLightDir.z * 75);
+
+    // Info contextuelle d'interaction (tente posée / prévisualisation)
+    if (isNearPlacedTent()) {
+      dom.interactPrompt.classList.remove('hidden');
+      if (isSleepTime()) {
+        dom.interactPrompt.innerHTML = `${ICONS.moon}<span>[E] Dormir pour passer la nuit • [F] Ranger</span>`;
+      } else {
+        dom.interactPrompt.innerHTML = `${ICONS.sun}<span>Petite Tente • Dormir la nuit • [F] Ranger</span>`;
+      }
+    } else if (tool.id === 'tent') {
+      dom.interactPrompt.classList.remove('hidden');
+      dom.interactPrompt.innerHTML = tentState.previewValid
+        ? `${ICONS.check}<span>Clic gauche / RT : Poser la tente ici</span>`
+        : `${ICONS.lock}<span>Visez un terrain libre de l'île pour poser</span>`;
+    } else {
+      dom.interactPrompt.classList.add('hidden');
+    }
   }
 
   // ==================== ÉVÉNEMENTS UI MENU & MODALES ====================
   document.querySelectorAll('.capital-option').forEach((btn) => {
     btn.addEventListener('click', () => {
+      sound.init();
       document.querySelectorAll('.capital-option').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       gameState.startingMoney = parseInt(btn.dataset.money, 10);
@@ -2115,11 +3024,19 @@
     gameState.totalCutAllTime = 0;
     gameState.ownedTools = new Set(['hands']);
     gameState.activeToolIndex = 0;
+    gameState.lastHarvestToolIndex = 0;
     gameState.upgradeLevels = { blades: 0, boots: 0 };
     gameState.island1Completed = false;
     gameState.island2Completed = false;
     gameState.activeIslandView = 1;
     gameState.elapsedSeconds = 0;
+    gameState.dayTime = 0.31;
+    gameState.sleeping = false;
+    tentState.placed = false;
+    placedTentGroup.visible = false;
+    tentPreviewGroup.visible = false;
+    tentLight.intensity = 0;
+    dom.interactPrompt.classList.add('hidden');
     bridgeGroup.visible = false;
     bridgeGroup.position.y = -12;
     for (let bx = 13; bx <= 33; bx++) {
@@ -2133,25 +3050,29 @@
       solidSet.delete(keyXYZ(bx, 1, 2));
     }
 
-    // Réinitialise l'herbe si relancé depuis le menu
-    grassTufts.forEach((g, i) => {
+    // Réinitialise l'herbe, le blé et les blocs si relancé depuis le menu
+    grassTufts.forEach((g) => {
       g.cut = false;
+      g.everCut = false;
+      g.regrowTimer = 0;
       g.animCut = 1.0;
       dummy.position.set(g.x, g.y, g.z);
       dummy.rotation.set(0, g.rotY, 0);
       dummy.scale.set(g.scale, g.scale, g.scale);
       dummy.updateMatrix();
-      grassInst.setMatrixAt(i, dummy.matrix);
+      if (g.islandId === 1) {
+        grassInst.setMatrixAt(g.instIdx, dummy.matrix);
+      } else {
+        wheatInst.setMatrixAt(g.instIdx, dummy.matrix);
+      }
     });
     grassInst.instanceMatrix.needsUpdate = true;
-
-    topGrassCells.forEach((b, i) => {
-      grassBlockInst.setColorAt(i, b.islandId === 2 ? uncutColorIsland2 : uncutColor);
-    });
-    if (grassBlockInst.instanceColor) grassBlockInst.instanceColor.needsUpdate = true;
+    wheatInst.instanceMatrix.needsUpdate = true;
 
     surfaceMap.forEach((cell) => {
       cell.cutTufts = 0;
+      cell.everCutTufts = 0;
+      if (cell.blockIdx >= 0) setCellSoilState(cell, false);
     });
 
     player.x = -4;
@@ -2171,14 +3092,15 @@
     equipTool(0);
     updateMoneyUI();
     updateProgressUI();
-    requestLock();
+    updateMuteButtonUI();
+    if (!gameState.gamepadMode) requestLock();
 
     if (gameState.startingMoney >= 1500) {
-      showToast('🚜 Vous avez 1 500 $ ! Appuyez sur [B] pour acheter le Tracteur Tondeuse !');
+      showToast('Vous avez 1 500 $ ! Appuyez sur [B] pour acheter le Tracteur Tondeuse !', 'tractor');
     } else if (gameState.startingMoney >= 500) {
-      showToast('🌿 Appuyez sur [B] pour acheter des Cisailles ou la Faux d’Émeraude !');
+      showToast('Appuyez sur [B] pour acheter des Cisailles ou la Faux d’Émeraude !', 'grass');
     } else {
-      showToast('🧤 Mode Survie (0 $) : récoltez de l’herbe à mains nues pour débuter !');
+      showToast('Mode Survie (0 $) : récoltez de l’herbe à mains nues pour débuter !', 'hands');
     }
   }
 
@@ -2187,16 +3109,21 @@
   dom.btnCloseShop.addEventListener('click', () => toggleShop(false));
   dom.btnRadar.addEventListener('click', triggerRadar);
 
+  function updateMuteButtonUI() {
+    dom.btnMute.innerHTML = sound.muted
+      ? `${ICONS.soundOff}<span>Muet</span>`
+      : `${ICONS.soundOn}<span>Son</span>`;
+  }
+  updateMuteButtonUI();
+
   function toggleMute() {
     sound.setMuted(!sound.muted);
-    dom.btnMute.textContent = sound.muted ? '🔇 Muet' : '🔊 Son';
+    updateMuteButtonUI();
   }
   dom.btnMute.addEventListener('click', toggleMute);
 
   dom.btnResume.addEventListener('click', () => {
-    gameState.paused = false;
-    dom.pauseModal.classList.add('hidden');
-    requestLock();
+    togglePauseMenu(false);
   });
 
   dom.btnPauseShop.addEventListener('click', () => toggleShop(true));
@@ -2220,14 +3147,14 @@
     player.yaw = -Math.PI / 2;
     gameState.activeIslandView = 2;
     updateProgressUI();
-    requestLock();
-    showToast('🌾 Bienvenue sur l’Île n°2 : Plateau Doré !');
+    if (!gameState.gamepadMode) requestLock();
+    showToast('Bienvenue sur l’Île n°2 : les Champs de Blé !', 'wheat');
   });
 
   dom.btnVictoryContinue.addEventListener('click', () => {
     gameState.victoryOpen = false;
     dom.victoryModal.classList.add('hidden');
-    requestLock();
+    if (!gameState.gamepadMode) requestLock();
   });
 
   // ==================== REDIMENSIONNEMENT ====================
@@ -2236,6 +3163,209 @@
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
+
+  // ==================== SUPPORT MANETTE (GAMEPAD API) ====================
+  function applyDeadzone(v, dz = 0.16) {
+    if (Math.abs(v) < dz) return 0;
+    return ((Math.abs(v) - dz) / (1 - dz)) * Math.sign(v);
+  }
+
+  function pollGamepad(dt) {
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    let pad = null;
+    for (let i = 0; i < pads.length; i++) {
+      if (pads[i] && pads[i].connected) {
+        pad = pads[i];
+        break;
+      }
+    }
+
+    if (!pad) {
+      if (padInput.connected) {
+        padInput.connected = false;
+        dom.gamepadBadge.classList.add('hidden');
+      }
+      padInput.moveF = 0;
+      padInput.moveR = 0;
+      padInput.mow = false;
+      padInput.jump = false;
+      return;
+    }
+
+    if (!padInput.connected) {
+      padInput.connected = true;
+      dom.gamepadBadge.classList.remove('hidden');
+    }
+
+    const isBtnDown = (i) => {
+      const b = pad.buttons[i];
+      return Boolean(b && (b.pressed || b.value > 0.35));
+    };
+    const justPressed = (i) => isBtnDown(i) && !padInput.prevButtons[i];
+
+    const lx = applyDeadzone(pad.axes[0] || 0);
+    const ly = applyDeadzone(pad.axes[1] || 0);
+    const rx = applyDeadzone(pad.axes[2] || 0);
+    const ry = applyDeadzone(pad.axes[3] || 0);
+
+    // Détecte une activité manette pour passer en mode sans verrouillage souris obligatoire
+    if (
+      Math.abs(lx) > 0.1 || Math.abs(ly) > 0.1 ||
+      Math.abs(rx) > 0.1 || Math.abs(ry) > 0.1 ||
+      isBtnDown(0) || isBtnDown(7) || isBtnDown(2) || isBtnDown(9)
+    ) {
+      gameState.gamepadMode = true;
+    }
+
+    // Navigation Menu Principal à la manette
+    if (!gameState.started) {
+      const capBtns = Array.from(document.querySelectorAll('.capital-option'));
+      const curIdx = capBtns.findIndex(b => b.classList.contains('selected'));
+      if (justPressed(14)) {
+        const next = (curIdx - 1 + capBtns.length) % capBtns.length;
+        capBtns[next].click();
+      } else if (justPressed(15)) {
+        const next = (curIdx + 1) % capBtns.length;
+        capBtns[next].click();
+      } else if (justPressed(0) || justPressed(9)) {
+        gameState.gamepadMode = true;
+        startNewGame();
+      }
+    } else if (gameState.victoryOpen) {
+      if (justPressed(0) && !dom.btnTeleportIsland2.classList.contains('hidden')) {
+        dom.btnTeleportIsland2.click();
+      } else if (justPressed(1) || justPressed(0)) {
+        dom.btnVictoryContinue.click();
+      }
+    } else if (gameState.shopOpen) {
+      if (justPressed(3) || justPressed(1) || justPressed(9)) {
+        toggleShop(false);
+      }
+    } else if (gameState.paused) {
+      if (justPressed(9) || justPressed(1) || justPressed(0)) {
+        togglePauseMenu(false);
+      }
+    } else {
+      // En jeu !
+      if (justPressed(9)) {
+        togglePauseMenu(true);
+      } else if (justPressed(3)) {
+        toggleShop(true);
+      } else if (justPressed(4)) {
+        cycleOwnedTool(-1);
+      } else if (justPressed(5)) {
+        cycleOwnedTool(1);
+      } else if (justPressed(12)) {
+        triggerRadar();
+      } else if (justPressed(13)) {
+        toggleMute();
+      }
+
+      padInput.moveR = lx;
+      padInput.moveF = -ly;
+      padInput.jump = isBtnDown(0);
+      const activeTool = TOOLS[gameState.activeToolIndex];
+      padInput.mow = !activeTool.isPlaceable && (isBtnDown(7) || isBtnDown(2));
+
+      if (justPressed(2) && isNearPlacedTent()) {
+        sound.init();
+        sleepInTent();
+      } else if (justPressed(7) || justPressed(2)) {
+        sound.init();
+        if (activeTool.isPlaceable) {
+          placeTent();
+        } else {
+          tryHarvest(false);
+        }
+      }
+
+      // Caméra Stick Droit avec courbe douce
+      const lookSpeed = 2.4 * gameState.padSensitivity;
+      player.yaw -= rx * Math.abs(rx) * lookSpeed * dt;
+      player.pitch = Math.max(-1.42, Math.min(1.42, player.pitch - ry * Math.abs(ry) * lookSpeed * 0.8 * dt));
+    }
+
+    for (let i = 0; i < pad.buttons.length; i++) {
+      padInput.prevButtons[i] = isBtnDown(i);
+    }
+  }
+
+  const fogDayCol = new THREE.Color(0x98ccf0);
+  const fogTwilightCol = new THREE.Color(0xd99174);
+  const fogNightCol = new THREE.Color(0x0d1729);
+  const cloudDayCol = new THREE.Color(0xf6fbff);
+  const cloudTwilightCol = new THREE.Color(0xffc79e);
+  const cloudNightCol = new THREE.Color(0x3a4a68);
+  const sunDayCol = new THREE.Color(0xfff4de);
+  const sunTwilightCol = new THREE.Color(0xff9b54);
+  const moonCol = new THREE.Color(0x7aa4ff);
+  const hemiSkyDay = new THREE.Color(0xaee2ff);
+  const hemiSkyNight = new THREE.Color(0x1f3054);
+  const hemiGroundDay = new THREE.Color(0x3b4d2b);
+  const hemiGroundNight = new THREE.Color(0x101824);
+
+  function updateDayNightCycle(dt) {
+    if (gameState.started && !gameState.paused && !gameState.shopOpen && !gameState.victoryOpen && !gameState.sleeping) {
+      gameState.dayTime = (gameState.dayTime + dt / DAY_CYCLE_SECONDS) % 1.0;
+    }
+
+    const theta = (gameState.dayTime - 0.25) * Math.PI * 2;
+    sunDir.set(Math.cos(theta), Math.sin(theta), -0.32).normalize();
+    const sunElev = sunDir.y;
+
+    const dayFactor = THREE.MathUtils.smoothstep(sunElev, -0.14, 0.24);
+    const twilight = Math.exp(-Math.pow((sunElev - 0.02) / 0.16, 2));
+
+    skyMat.uniforms.uDayFactor.value = dayFactor;
+    skyMat.uniforms.uTwilight.value = twilight;
+
+    // Direction d'éclairage : soleil le jour, lune la nuit (évite les ombres inversées par dessous)
+    if (sunElev >= -0.05) {
+      activeLightDir.copy(sunDir);
+      sunLight.color.copy(sunDayCol).lerp(sunTwilightCol, twilight * 0.72);
+      sunLight.intensity = 0.35 + dayFactor * 1.15;
+    } else {
+      activeLightDir.copy(sunDir).negate();
+      sunLight.color.copy(moonCol);
+      sunLight.intensity = 0.32;
+    }
+    if (activeLightDir.y < 0.18) {
+      activeLightDir.y = 0.18;
+      activeLightDir.normalize();
+    }
+
+    hemiLight.color.copy(hemiSkyNight).lerp(hemiSkyDay, dayFactor);
+    hemiLight.groundColor.copy(hemiGroundNight).lerp(hemiGroundDay, dayFactor);
+    hemiLight.intensity = 0.36 + dayFactor * 0.44;
+
+    scene.fog.color.copy(fogNightCol).lerp(fogDayCol, dayFactor).lerp(fogTwilightCol, twilight * 0.52);
+    cloudMat.color.copy(cloudNightCol).lerp(cloudDayCol, dayFactor).lerp(cloudTwilightCol, twilight * 0.55);
+
+    const nightGlow = 1.0 - dayFactor;
+    treeLights.forEach((pl) => {
+      pl.intensity = 0.3 + nightGlow * 1.45;
+    });
+    if (tentState.placed) {
+      tentLight.intensity = 0.45 + nightGlow * 1.85;
+    } else {
+      tentLight.intensity = 0;
+    }
+
+    // Horloge HUD
+    const totalMins = Math.floor(gameState.dayTime * 24 * 60) % 1440;
+    const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+    const mm = String(totalMins % 60).padStart(2, '0');
+    const sleepingWindow = isSleepTime();
+    const phase = sleepingWindow ? 'Nuit' : (twilight > 0.38 ? 'Crépuscule' : 'Jour');
+    dom.timeBadge.innerHTML = `${sleepingWindow ? ICONS.moon : ICONS.sun}<span>${hh}:${mm} • ${phase}</span>`;
+
+    // Volume & chaleur de la musique selon l'état du jeu et l'heure
+    let duck = 1.0;
+    if (!gameState.started) duck = 0.45;
+    else if (gameState.sleeping) duck = 0.15;
+    else if (gameState.paused || gameState.shopOpen) duck = 0.42;
+    sound.updateMusic(dayFactor, duck);
+  }
 
   // ==================== BOUCLE PRINCIPALE 60 FPS ====================
   let lastTime = performance.now();
@@ -2248,6 +3378,9 @@
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     const tSec = now * 0.001;
+
+    pollGamepad(dt);
+    updateDayNightCycle(dt);
 
     // Compteur FPS
     fpsFrames++;
@@ -2279,22 +3412,61 @@
     }
     cloudInst.instanceMatrix.needsUpdate = true;
 
-    // Animation de rétrécissement des touffes fraîchement coupées
+    // Animation de rétrécissement des touffes/épis coupés + repousse progressive sans affecter la barre de progression
     let grassDirty = false;
+    let wheatDirty = false;
     for (let i = 0; i < grassTufts.length; i++) {
       const g = grassTufts[i];
-      if (g.cut && g.animCut > 0) {
-        g.animCut = Math.max(0, g.animCut - dt * 11.0);
+      if (g.cut) {
+        if (g.animCut > 0) {
+          g.animCut = Math.max(0, g.animCut - dt * 11.0);
+          const s = g.scale * g.animCut;
+          dummy.position.set(g.x, g.y, g.z);
+          dummy.rotation.set(0, g.rotY, 0);
+          dummy.scale.set(s, s, s);
+          dummy.updateMatrix();
+          if (g.islandId === 1) {
+            grassInst.setMatrixAt(g.instIdx, dummy.matrix);
+            grassDirty = true;
+          } else {
+            wheatInst.setMatrixAt(g.instIdx, dummy.matrix);
+            wheatDirty = true;
+          }
+        } else if (gameState.started && !gameState.paused && !gameState.shopOpen && g.regrowTimer > 0) {
+          const nearPlayer = Math.hypot(g.x - player.x, g.z - player.z) < 1.6;
+          if (!nearPlayer) {
+            g.regrowTimer -= dt;
+            if (g.regrowTimer <= 0) {
+              g.cut = false;
+              g.animCut = 0.05;
+              const cell = surfaceMap.get(g.cellKey);
+              if (cell) {
+                cell.cutTufts = Math.max(0, cell.cutTufts - 1);
+                if (cell.cutTufts < cell.totalTufts) {
+                  setCellSoilState(cell, false);
+                }
+              }
+            }
+          }
+        }
+      } else if (g.animCut < 1.0) {
+        g.animCut = Math.min(1.0, g.animCut + dt * 2.4);
         const s = g.scale * g.animCut;
         dummy.position.set(g.x, g.y, g.z);
         dummy.rotation.set(0, g.rotY, 0);
         dummy.scale.set(s, s, s);
         dummy.updateMatrix();
-        grassInst.setMatrixAt(i, dummy.matrix);
-        grassDirty = true;
+        if (g.islandId === 1) {
+          grassInst.setMatrixAt(g.instIdx, dummy.matrix);
+          grassDirty = true;
+        } else {
+          wheatInst.setMatrixAt(g.instIdx, dummy.matrix);
+          wheatDirty = true;
+        }
       }
     }
     if (grassDirty) grassInst.instanceMatrix.needsUpdate = true;
+    if (wheatDirty) wheatInst.instanceMatrix.needsUpdate = true;
 
     // Particules de brins d'herbe volants
     let clipDirty = false;
@@ -2331,13 +3503,13 @@
       bridgeGroup.position.y = -12 * (1 - ease);
     }
 
-    // Balises radar
+    // Balises radar (ciblent les touffes jamais coupées restantes pour le 100 %)
     if (gameState.radarTimer > 0) {
       gameState.radarTimer -= dt;
       let bIdx = 0;
       for (let i = 0; i < grassTufts.length && bIdx < radarBeacons.length; i++) {
         const g = grassTufts[i];
-        if (!g.cut && g.islandId === gameState.activeIslandView) {
+        if (!g.everCut && g.islandId === gameState.activeIslandView) {
           const bm = radarBeacons[bIdx++];
           bm.visible = true;
           bm.position.set(g.x, g.y + 2.3 + Math.sin(tSec * 4 + bIdx) * 0.25, g.z);
@@ -2353,11 +3525,13 @@
       const orbitAng = tSec * 0.16;
       camera.position.set(Math.cos(orbitAng) * 23, 11.5, Math.sin(orbitAng) * 23);
       camera.lookAt(0, 1.5, 0);
-    } else if (!gameState.paused && !gameState.shopOpen && !gameState.victoryOpen) {
+    } else if (!gameState.paused && !gameState.shopOpen && !gameState.victoryOpen && !gameState.sleeping) {
       gameState.elapsedSeconds += dt;
       updatePlayer(dt);
+      updateTentPreview();
       drawMinimap(tSec);
     } else if (gameState.started) {
+      updateTentPreview();
       drawMinimap(tSec);
     }
 
