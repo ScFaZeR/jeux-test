@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyMeadow — Île Céleste 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js r128 (compatible file:// et http://, instancing & PBR) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Canvas 3D plein écran -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Vignette atmosphérique et flash de récolte -->
+  <div id="screen-fx"></div>
+
+  <!-- HUD En Jeu -->
+  <div id="hud" class="hidden">
+    <!-- Haut Gauche : Argent + Outil actif + FPS -->
+    <div class="hud-top-left">
+      <div class="stat-pill money-pill">
+        <span class="pill-icon">💰</span>
+        <div class="pill-text">
+          <span class="pill-label">CAPITAL</span>
+          <span id="money-display" class="pill-value">500 $</span>
+        </div>
+        <div id="money-popups"></div>
+      </div>
+
+      <div class="stat-pill tool-pill">
+        <span id="active-tool-icon" class="pill-icon">🧤</span>
+        <div class="pill-text">
+          <span class="pill-label">OUTIL ACTIF</span>
+          <span id="active-tool-name" class="pill-value">Mains Nues</span>
+        </div>
+        <button id="btn-open-shop" class="mini-btn" title="Boutique (B)">🛒 Boutique [B]</button>
+      </div>
+
+      <div class="meta-badges">
+        <span id="fps-badge" class="badge">60 FPS</span>
+        <button id="btn-mute" class="badge badge-btn" title="Son (M)">🔊 Son</button>
+        <button id="btn-radar" class="badge badge-btn" title="Localiser l'herbe restante (R)">✨ Radar [R]</button>
+      </div>
+    </div>
+
+    <!-- Haut Centre : Barre de Progression de l'Île -->
+    <div class="hud-top-center">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span id="island-title" class="island-name">🌿 Île n°1 : Prairie Céleste</span>
+          <span id="progress-numbers" class="progress-stats">0 / 0 (0.0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+          <div class="progress-shine"></div>
+        </div>
+        <div id="island-hint" class="island-hint">
+          Récoltez 100 % de l'herbe pour débloquer l'Île n°2 !
+        </div>
+      </div>
+    </div>
+
+    <!-- Haut Droite : Mini-map orientée dynamiquement (N / S / O / E) -->
+    <div class="hud-top-right">
+      <div class="minimap-shell">
+        <canvas id="minimap-canvas" width="220" height="220"></canvas>
+        <div class="minimap-caption" id="minimap-heading">NORD 0°</div>
+      </div>
+    </div>
+
+    <!-- Réticule central + Info contextuelle -->
+    <div id="crosshair">
+      <div class="crosshair-dot"></div>
+      <div class="crosshair-ring" id="crosshair-ring"></div>
+    </div>
+    <div id="toast-banner" class="toast-banner hidden"></div>
+
+    <!-- Barre d'outils rapide en bas -->
+    <div class="hud-bottom">
+      <div id="hotbar" class="hotbar"></div>
+      <div class="controls-strip">
+        <span><b>ZQSD / WASD</b> Bouger</span>
+        <span><b>Espace</b> Sauter</span>
+        <span><b>Clic</b> Tondre / Turbo</span>
+        <span><b>B</b> Boutique</span>
+        <span><b>R</b> Radar herbe</span>
+        <span><b>Échap</b> Pause</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Principal (Choix du capital 0 $, 500 $, 1 500 $) -->
+  <div id="start-menu" class="modal-backdrop">
+    <div class="menu-card">
+      <div class="menu-badge">VOXEL SKY HARVEST • 60 FPS</div>
+      <h1 class="menu-title">SKYMEADOW</h1>
+      <p class="menu-subtitle">
+        Bloqué sur une île volante au milieu du vide, tondez chaque brin d'herbe pour bâtir le pont vers la seconde île céleste.
+      </p>
+
+      <div class="capital-section">
+        <label class="section-label">CHOISISSEZ VOTRE CAPITAL DE DÉPART</label>
+        <div class="capital-grid">
+          <button type="button" class="capital-option" data-money="0">
+            <span class="cap-amount">0 $</span>
+            <span class="cap-tag">Survie</span>
+            <span class="cap-desc">Commencez à mains nues et gagnez chaque dollar.</span>
+          </button>
+
+          <button type="button" class="capital-option selected" data-money="500">
+            <span class="cap-amount">500 $</span>
+            <span class="cap-tag">Classique</span>
+            <span class="cap-desc">Capital standard pour acheter vos premiers outils.</span>
+          </button>
+
+          <button type="button" class="capital-option" data-money="1500">
+            <span class="cap-amount">1 500 $</span>
+            <span class="cap-tag">Tracteur</span>
+            <span class="cap-desc">Assez pour piloter le Tracteur Tondeuse dès le début !</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-start-game" class="primary-cta">
+        <span>🚀 LANCER LA PARTIE</span>
+      </button>
+
+      <div class="menu-tips">
+        <span>🌿 Graphismes PBR & herbe animée au vent</span>
+        <span>🧭 Mini-map boussole dynamique N/S/O/E</span>
+        <span>🚜 6 outils dont Tracteur Tondeuse</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutique d'Outils & Améliorations -->
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="shop-card">
+      <div class="shop-header">
+        <div>
+          <h2>🛒 Boutique d'Équipement</h2>
+          <p>Améliorez votre matériel pour tondre l'île à toute vitesse</p>
+        </div>
+        <div class="shop-balance">
+          <span>Solde :</span>
+          <strong id="shop-money">500 $</strong>
+        </div>
+        <button id="btn-close-shop" class="close-btn">✕ Fermer [B]</button>
+      </div>
+
+      <div class="shop-columns">
+        <div class="shop-section">
+          <h3>Outils & Véhicules de Tonte</h3>
+          <div id="shop-tools-list" class="shop-grid"></div>
+        </div>
+        <div class="shop-section">
+          <h3>Améliorations Passives</h3>
+          <div id="shop-upgrades-list" class="shop-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Écran Pause / Reprendre le verrouillage souris -->
+  <div id="pause-modal" class="modal-backdrop hidden">
+    <div class="pause-card">
+      <h2>Jeu en Pause</h2>
+      <p>Cliquez sur Reprendre pour verrouiller la caméra et continuer à tondre.</p>
+      <div class="pause-actions">
+        <button id="btn-resume" class="primary-cta">▶ Reprendre</button>
+        <button id="btn-pause-shop" class="secondary-cta">🛒 Ouvrir la Boutique</button>
+        <button id="btn-restart" class="danger-cta">↺ Retour au Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bannière / Modal Victoire Île débloquée -->
+  <div id="victory-modal" class="modal-backdrop hidden">
+    <div class="victory-card">
+      <div class="victory-icon">🏆</div>
+      <h2 id="victory-title">ÎLE N°1 COMPLÉTÉE À 100 % !</h2>
+      <p id="victory-desc">
+        Toute l'herbe de la Prairie Céleste a été récoltée ! Un pont céleste vient d'apparaître vers l'Île n°2 (+500 $ de prime).
+      </p>
+      <div class="victory-stats" id="victory-stats"></div>
+      <div class="pause-actions">
+        <button id="btn-teleport-island2" class="primary-cta">🌉 Aller sur l'Île n°2</button>
+        <button id="btn-victory-continue" class="secondary-cta">Continuer librement</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
