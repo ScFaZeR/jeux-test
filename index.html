@@ -20,7 +20,14 @@
     <!-- Haut Gauche : Argent + Outil actif + FPS -->
     <div class="hud-top-left">
       <div class="stat-pill money-pill">
-        <span class="pill-icon">💰</span>
+        <span class="pill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" fill="rgba(255,209,92,0.18)" stroke="#ffd15c"/>
+            <path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2" stroke="#ffd15c"/>
+            <line x1="12" y1="5.5" x2="12" y2="7" stroke="#ffd15c"/>
+            <line x1="12" y1="17" x2="12" y2="18.5" stroke="#ffd15c"/>
+          </svg>
+        </span>
         <div class="pill-text">
           <span class="pill-label">CAPITAL</span>
           <span id="money-display" class="pill-value">500 $</span>
@@ -29,18 +36,42 @@
       </div>
 
       <div class="stat-pill tool-pill">
-        <span id="active-tool-icon" class="pill-icon">🧤</span>
+        <span id="active-tool-icon" class="pill-icon"></span>
         <div class="pill-text">
           <span class="pill-label">OUTIL ACTIF</span>
           <span id="active-tool-name" class="pill-value">Mains Nues</span>
         </div>
-        <button id="btn-open-shop" class="mini-btn" title="Boutique (B)">🛒 Boutique [B]</button>
+        <button id="btn-open-shop" class="mini-btn" title="Boutique (B)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 8H6.5"/>
+          </svg>
+          <span>Boutique [B]</span>
+        </button>
       </div>
 
       <div class="meta-badges">
         <span id="fps-badge" class="badge">60 FPS</span>
-        <button id="btn-mute" class="badge badge-btn" title="Son (M)">🔊 Son</button>
-        <button id="btn-radar" class="badge badge-btn" title="Localiser l'herbe restante (R)">✨ Radar [R]</button>
+        <span id="time-badge" class="badge">07:15 • Jour</span>
+        <span id="gamepad-badge" class="badge gamepad-badge hidden">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="5"/>
+            <path d="M6 12h4M8 10v4"/>
+            <circle cx="15.5" cy="10.5" r="1" fill="currentColor"/>
+            <circle cx="17.5" cy="13.5" r="1" fill="currentColor"/>
+          </svg>
+          <span>Manette</span>
+        </span>
+        <button id="btn-mute" class="badge badge-btn" title="Son (M)"></button>
+        <button id="btn-radar" class="badge badge-btn" title="Localiser la récolte restante (R)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 12l5-5"/>
+          </svg>
+          <span>Radar [R]</span>
+        </button>
       </div>
     </div>
 
@@ -48,7 +79,7 @@
     <div class="hud-top-center">
       <div class="progress-card">
         <div class="progress-header">
-          <span id="island-title" class="island-name">🌿 Île n°1 : Prairie Céleste</span>
+          <span id="island-title" class="island-name">Île n°1 : Prairie Céleste</span>
           <span id="progress-numbers" class="progress-stats">0 / 0 (0.0%)</span>
         </div>
         <div class="progress-track">
@@ -74,18 +105,20 @@
       <div class="crosshair-dot"></div>
       <div class="crosshair-ring" id="crosshair-ring"></div>
     </div>
+    <div id="interact-prompt" class="interact-prompt hidden"></div>
     <div id="toast-banner" class="toast-banner hidden"></div>
 
     <!-- Barre d'outils rapide en bas -->
     <div class="hud-bottom">
       <div id="hotbar" class="hotbar"></div>
       <div class="controls-strip">
-        <span><b>ZQSD / WASD</b> Bouger</span>
-        <span><b>Espace</b> Sauter</span>
-        <span><b>Clic</b> Tondre / Turbo</span>
-        <span><b>B</b> Boutique</span>
-        <span><b>R</b> Radar herbe</span>
-        <span><b>Échap</b> Pause</span>
+        <span><b>ZQSD / Stick G</b> Bouger</span>
+        <span><b>Espace / A</b> Sauter</span>
+        <span><b>Clic / RT</b> Tondre / Poser</span>
+        <span><b>E</b> Dormir (tente)</span>
+        <span><b>B / Y</b> Boutique</span>
+        <span><b>R</b> Radar</span>
+        <span><b>Échap / Start</b> Pause</span>
       </div>
     </div>
   </div>
@@ -93,10 +126,25 @@
   <!-- Menu Principal (Choix du capital 0 $, 500 $, 1 500 $) -->
   <div id="start-menu" class="modal-backdrop">
     <div class="menu-card">
+      <div class="brand-emblem">
+        <svg viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="64" cy="18" r="10" fill="url(#sunGrad)" opacity="0.9"/>
+          <path d="M14 34 L44 26 L74 34 L62 42 L26 42 Z" fill="#2ee58a"/>
+          <path d="M14 34 L26 42 L62 42 L74 34 L66 48 L44 62 L22 48 Z" fill="#6d4c33"/>
+          <path d="M24 44 L44 62 L64 44 L54 44 L44 55 L34 44 Z" fill="#4f5d6b"/>
+          <path d="M32 30 L35 18 L38 30 M42 29 L44 14 L47 29 M52 30 L55 19 L58 30" stroke="#a6ff8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="sunGrad" x1="54" y1="8" x2="74" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff4b8"/>
+              <stop offset="1" stop-color="#ffd15c"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
       <div class="menu-badge">VOXEL SKY HARVEST • 60 FPS</div>
       <h1 class="menu-title">SKYMEADOW</h1>
       <p class="menu-subtitle">
-        Bloqué sur une île volante au milieu du vide, tondez chaque brin d'herbe pour bâtir le pont vers la seconde île céleste.
+        Bloqué sur une île volante au milieu du vide, récoltez toute l'herbe pour bâtir le pont céleste vers les champs de blé de la seconde île.
       </p>
 
       <div class="capital-section">
@@ -123,13 +171,25 @@
       </div>
 
       <button id="btn-start-game" class="primary-cta">
-        <span>🚀 LANCER LA PARTIE</span>
+        <svg class="cta-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+        </svg>
+        <span>LANCER LA PARTIE</span>
       </button>
 
       <div class="menu-tips">
-        <span>🌿 Graphismes PBR & herbe animée au vent</span>
-        <span>🧭 Mini-map boussole dynamique N/S/O/E</span>
-        <span>🚜 6 outils dont Tracteur Tondeuse</span>
+        <span class="tip-item">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#2ee58a" stroke-width="2" stroke-linecap="round"><path d="M12 20V8M12 20c-3-4-6-6-8-6M12 20c3-4 6-7 8-7"/></svg>
+          Graphismes PBR &amp; herbe / blé animés au vent
+        </span>
+        <span class="tip-item">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#4cc9f0" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="12,6 15,12 12,18 9,12" fill="#4cc9f0"/></svg>
+          Mini-map boussole dynamique N/S/O/E
+        </span>
+        <span class="tip-item">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#ffd15c" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1" fill="#ffd15c"/><circle cx="18" cy="14" r="1" fill="#ffd15c"/></svg>
+          Clavier, Souris &amp; Manette
+        </span>
       </div>
     </div>
   </div>
@@ -139,14 +199,21 @@
     <div class="shop-card">
       <div class="shop-header">
         <div>
-          <h2>🛒 Boutique d'Équipement</h2>
-          <p>Améliorez votre matériel pour tondre l'île à toute vitesse</p>
+          <h2 class="heading-with-icon">
+            <svg class="title-svg" viewBox="0 0 24 24" fill="none" stroke="#2ee58a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1.5"/>
+              <circle cx="18" cy="20" r="1.5"/>
+              <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 8H6.5"/>
+            </svg>
+            <span>Boutique d'Équipement</span>
+          </h2>
+          <p>Améliorez votre matériel pour récolter chaque île à toute vitesse</p>
         </div>
         <div class="shop-balance">
           <span>Solde :</span>
           <strong id="shop-money">500 $</strong>
         </div>
-        <button id="btn-close-shop" class="close-btn">✕ Fermer [B]</button>
+        <button id="btn-close-shop" class="close-btn">Fermer [B]</button>
       </div>
 
       <div class="shop-columns">
@@ -162,15 +229,67 @@
     </div>
   </div>
 
-  <!-- Écran Pause / Reprendre le verrouillage souris -->
+  <!-- Écran Pause / Réglages Sensibilité -->
   <div id="pause-modal" class="modal-backdrop hidden">
     <div class="pause-card">
       <h2>Jeu en Pause</h2>
-      <p>Cliquez sur Reprendre pour verrouiller la caméra et continuer à tondre.</p>
+      <p>Ajustez vos réglages ou reprenez la récolte.</p>
+
+      <div class="settings-box">
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="mouse-sens-slider" class="label-with-icon">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#4cc9f0" stroke-width="2">
+                <rect x="6" y="3" width="12" height="18" rx="6"/>
+                <line x1="12" y1="7" x2="12" y2="11"/>
+              </svg>
+              <span>Sensibilité de la souris</span>
+            </label>
+            <span id="mouse-sens-value" class="slider-val">1.0x</span>
+          </div>
+          <input id="mouse-sens-slider" type="range" min="0.2" max="3.0" step="0.1" value="1.0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="pad-sens-slider" class="label-with-icon">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#2ee58a" stroke-width="2">
+                <rect x="2" y="6" width="20" height="12" rx="5"/>
+                <path d="M6 12h4M8 10v4"/>
+                <circle cx="16" cy="10.5" r="1" fill="#2ee58a"/>
+                <circle cx="18" cy="13.5" r="1" fill="#2ee58a"/>
+              </svg>
+              <span>Sensibilité de la manette</span>
+            </label>
+            <span id="pad-sens-value" class="slider-val">1.2x</span>
+          </div>
+          <input id="pad-sens-slider" type="range" min="0.3" max="3.0" step="0.1" value="1.2" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="music-vol-slider" class="label-with-icon">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="#ffd15c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+              <span>Volume de la musique</span>
+            </label>
+            <span id="music-vol-value" class="slider-val">65%</span>
+          </div>
+          <input id="music-vol-slider" type="range" min="0" max="100" step="5" value="65" />
+        </div>
+
+        <div class="gamepad-legend">
+          <span>Manette : Stick G Bouger • Stick D Caméra • RT / X Récolter • A Sauter • LB/RB Outils • Y Boutique</span>
+        </div>
+      </div>
+
       <div class="pause-actions">
-        <button id="btn-resume" class="primary-cta">▶ Reprendre</button>
-        <button id="btn-pause-shop" class="secondary-cta">🛒 Ouvrir la Boutique</button>
-        <button id="btn-restart" class="danger-cta">↺ Retour au Menu</button>
+        <button id="btn-resume" class="primary-cta">Reprendre</button>
+        <button id="btn-pause-shop" class="secondary-cta">Ouvrir la Boutique</button>
+        <button id="btn-restart" class="danger-cta">Retour au Menu</button>
       </div>
     </div>
   </div>
@@ -178,16 +297,34 @@
   <!-- Bannière / Modal Victoire Île débloquée -->
   <div id="victory-modal" class="modal-backdrop hidden">
     <div class="victory-card">
-      <div class="victory-icon">🏆</div>
+      <div class="victory-icon">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M18 12h28v14c0 9-6 16-14 18-8-2-14-9-14-18V12z" fill="rgba(255,209,92,0.22)" stroke="#ffd15c" stroke-width="3"/>
+          <path d="M18 16H10c0 8 4 12 8 13M46 16h8c0 8-4 12-8 13" stroke="#ffd15c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 44v8M22 54h20" stroke="#ffd15c" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
       <h2 id="victory-title">ÎLE N°1 COMPLÉTÉE À 100 % !</h2>
       <p id="victory-desc">
         Toute l'herbe de la Prairie Céleste a été récoltée ! Un pont céleste vient d'apparaître vers l'Île n°2 (+500 $ de prime).
       </p>
       <div class="victory-stats" id="victory-stats"></div>
       <div class="pause-actions">
-        <button id="btn-teleport-island2" class="primary-cta">🌉 Aller sur l'Île n°2</button>
+        <button id="btn-teleport-island2" class="primary-cta">Aller sur l'Île n°2</button>
         <button id="btn-victory-continue" class="secondary-cta">Continuer librement</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Overlay de sommeil (passage de la nuit) -->
+  <div id="sleep-overlay" class="sleep-overlay hidden">
+    <div class="sleep-card">
+      <svg class="sleep-svg" viewBox="0 0 64 64" fill="none">
+        <path d="M40 12a20 20 0 1 0 12 34A17 17 0 0 1 40 12z" fill="rgba(255,209,92,0.2)" stroke="#ffd15c" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="46" cy="20" r="2" fill="#ffd15c"/>
+        <circle cx="52" cy="30" r="1.5" fill="#ffd15c"/>
+      </svg>
+      <p id="sleep-text">Vous dormez sous la tente... Le soleil se lève.</p>
     </div>
   </div>
 
